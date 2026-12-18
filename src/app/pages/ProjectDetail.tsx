@@ -37,7 +37,7 @@ useEffect(() => {
     "amora": [["/img/amora/AMORA4.webp"], ["/img/amora/AMORA1.webp", "/img/amora/AMORA3.webp"], ["/img/amora/AMORA2.webp"], ["/img/amora/AMORA5.webp", "/img/amora/AMORA6.webp"]],
     "quien-para": [["/img/quienpara/Quienpara1.webp", "/img/quienpara/Quienpara2.webp"], ["/img/quienpara/Quienpara3.webp", "/img/quienpara/Quienpara4.webp"]],
     "camino-de-la-cosecha": [["/img/caminodelacosecha/camino2.webp", "/img/caminodelacosecha/camino1.webp"], ["/img/caminodelacosecha/camino3.webp", "/img/caminodelacosecha/camino4.webp"], ["/img/caminodelacosecha/camino7.mp4"]],
-    "read-your-mind": [["/img/Readyourmind/Readyourmind3.mp4"], ["/img/Readyourmind/Readyourmind1.webp", "/img/Readyourmind/Readyourmind2.webp"]],
+    "tigo-uruguay": [["/img/tigo/reels.mp4"], ["/img/tigo/verano.mp4", "/img/tigo/ecocanje.mp4"], ["/img/tigo/via-publica.webp"]],
     "decia-hnos": [["/img/decia/decia2.webp", "/img/decia/decia6.webp"], ["/img/decia/decia4.webp", "/img/decia/decia5.webp"]],
   };
   const gallery = [...new Set(project.gallery)].filter(item => item !== project.img);
@@ -82,11 +82,11 @@ useEffect(() => {
         </div>
 
         {/* PORTADA: ancho completo y altura original de 80vh */}
-        <div className="w-full h-[80vh]">
+        <div className={project.id === "tigo-uruguay" ? "w-full aspect-[8/5] md:aspect-auto md:h-[80vh] bg-[#001EB4]" : "w-full h-[80vh]"}>
           <img
             src={project.img}
             alt={project.title}
-            className="block w-full h-full object-cover"
+            className={project.id === "tigo-uruguay" ? "block w-full h-full object-contain" : "block w-full h-full object-cover"}
           />
         </div>
 

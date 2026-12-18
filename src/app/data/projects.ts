@@ -195,43 +195,45 @@ export const projects: Project[] = [
   },
 
   {
-    id: "read-your-mind",
-    palette: ["#f28ebf", "#a5b9f6"],
+    id: "tigo-uruguay",
+    palette: ["#001EB4", "#44C8F5"],
 
-    title: "Read Your Mind",
+    title: "Tigo Uruguay",
 
-    category: "MOTION GRAPHICS | DISEÑO AUDIOVISUAL",
+    category: "DISEÑO GRÁFICO | MOTION GRAPHICS | CONTENIDO DIGITAL",
 
-    img: "/img/Readyourmind/Readyourmind5.webp",
+    img: "/img/tigo/portada.webp",
 
-    imgcover: "/img/Readyourmind/readyourmind4.webp",
+    imgcover: "/img/tigo/cover.webp",
 
     need:
-      "Explorar la relación entre música, ritmo visual y composición a través de una pieza de motion graphics.",
+      "Comunicar campañas, productos y mensajes de marca a través de piezas gráficas y audiovisuales adaptadas a diferentes canales y formatos.",
 
     tools: [
       "Adobe After Effects",
-      "Adobe Illustrator",
+      "Adobe Premiere",
       "Adobe Photoshop",
+      "Adobe Illustrator",
     ],
 
     process:
-      "Construí la pieza audiovisual tomando la música como eje narrativo y de timing. A partir de una estética inspirada en los 2000, desarrollé composiciones dinámicas utilizando tipografía, texturas y recursos gráficos animados. El proyecto combinó dirección visual, motion graphics y exploración estética para generar una experiencia audiovisual integrada.",
+      "Como diseñadora multimedia en Publicis, participé en la producción de piezas gráficas y animadas para Tigo Uruguay. Trabajé en la adaptación de conceptos de campaña a formatos digitales y de vía pública, combinando composición, tipografía, edición y motion graphics dentro del sistema visual de la marca.",
 
-    year: "2023",
+    year: "2026",
 
-    client: "Proyecto académico",
+    client: "Tigo Uruguay · Publicis",
 
     pieces:
-      "Video animado",
+      "Reels, animaciones, piezas digitales, campañas y gráfica de vía pública",
 
     description:
-      "Read Your Mind es un proyecto de motion graphics centrado en la experimentación visual a partir del ritmo musical y una estética inspirada en los 2000. La propuesta explora composición, tipografía y textura como herramientas para construir una pieza audiovisual dinámica donde sonido e imagen funcionan de manera integrada.",
+      "Selección de trabajos profesionales realizados para Tigo Uruguay como parte del equipo de Publicis. El proyecto reúne piezas de comunicación comercial e institucional, contenidos para redes y aplicaciones gráficas de campañas, con un enfoque en la claridad del mensaje y la coherencia visual de la marca.",
 
     gallery: [
-      "/img/Readyourmind/Readyourmind1.webp",
-      "/img/Readyourmind/Readyourmind2.webp",
-      "/img/Readyourmind/Readyourmind3.mp4",
+      "/img/tigo/reels.mp4",
+      "/img/tigo/verano.mp4",
+      "/img/tigo/ecocanje.mp4",
+      "/img/tigo/via-publica.webp",
     ],
   },
 
