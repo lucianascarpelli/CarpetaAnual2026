@@ -22,7 +22,7 @@ export const projects: Project[] = [
     title: "gub.uy — Renovación de cédula",
     category: "PRODUCT DESIGN | UX/UI | RESEARCH",
     img: "/img/gubuy/cover.webp",
-    imgcover: "/img/gubuy/cover.webp",
+    imgcover: "/img/gubuy/cover-v2.webp",
     need: "Facilitar el acceso a la renovación de cédula.",
     tools: ["Figma", "FigJam", "Maze", "UX Research"],
     process: "Auditoría heurística, tree testing, prototipado, design system, UX Writing, accesibilidad y validación.",
