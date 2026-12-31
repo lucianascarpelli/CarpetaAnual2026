@@ -22,10 +22,10 @@
 .ih-progress {position:absolute;height:2px;bottom:0;left:20px;right:20px;transform-origin:left;background:var(--rose);border-radius:50px;pointer-events:none}
 /* The existing Hero component carries its original fixed, mouse-responsive blobs.
    Keep this layer visible behind the following translucent chapters. */
-.ih-hero-stage {position:sticky;top:0;z-index:0}
+.ih-hero-stage {position:relative;z-index:0}
 .ih-hero-stage #hero {scroll-margin-top:70px}
 .ih-panel {position:relative;z-index:1;border-radius:var(--edge) var(--edge) 0 0;margin-top:calc(var(--edge) * -.55);scroll-margin-top:84px}
-.ih-work {background:rgba(250,249,246,.84);backdrop-filter:blur(32px) saturate(115%);-webkit-backdrop-filter:blur(32px) saturate(115%);padding:clamp(42px,5.5vw,82px) 0 clamp(72px,8vw,110px);box-shadow:0 -12px 55px #25211c0b;z-index:2}
+.ih-work {background:rgba(250,249,246,.84);-webkit-backdrop-filter:blur(32px) saturate(115%);backdrop-filter:blur(32px) saturate(115%);padding:clamp(42px,5.5vw,82px) 0 clamp(72px,8vw,110px);box-shadow:0 -12px 55px #25211c0b;z-index:2}
 .ih-chapter-heading {display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(16px,5vw,64px);align-items:end;margin-bottom:32px}
 .ih-chapter-heading:not(:has(.ih-chapter-copy)){grid-template-columns:1fr;gap:0;margin-bottom:22px}
 .ih-kicker {display:flex;align-items:center;gap:9px;font-size:11px;font-weight:600;letter-spacing:.13em;text-transform:uppercase;color:#5e5b58;line-height:1.4}
@@ -74,7 +74,7 @@
 .ih-gallery-filtered{grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;min-height:230px}
 .ih-gallery-filtered .ih-tile{grid-column:auto;margin:0;align-self:start}
 .ih-end-note {display:flex;justify-content:space-between;gap:10px;margin-top:26px!important;color:#77736e;font-family:ui-monospace,monospace;font-size:10px;text-transform:uppercase;letter-spacing:.055em}
-.ih-about {background:rgba(244,243,238,.57);backdrop-filter:blur(40px) saturate(120%);-webkit-backdrop-filter:blur(40px) saturate(120%);z-index:3;padding:clamp(54px,7vw,96px) 0 clamp(70px,8vw,108px);box-shadow:0 -15px 45px #27211b0d;border-top:1px solid #ffffff65}
+.ih-about {background:rgba(244,243,238,.57);-webkit-backdrop-filter:blur(40px) saturate(120%);backdrop-filter:blur(40px) saturate(120%);z-index:3;padding:clamp(54px,7vw,96px) 0 clamp(70px,8vw,108px);box-shadow:0 -15px 45px #27211b0d;border-top:1px solid #ffffff65}
 .ih-about-intro {display:grid;grid-template-columns:minmax(0,1.42fr) minmax(0,.8fr);gap:clamp(24px,6vw,85px);align-items:center}
 .ih-about-intro h2 {font-size:clamp(34px,4.4vw,58px);max-width:18ch}
 .ih-about-copy {font-size:clamp(15px,1.5vw,18px);color:#595754;line-height:1.6;max-width:64ch}
@@ -90,7 +90,7 @@
 .ih-credentials>div {border:1px solid #ffffffa0;background:#faf9f65c;padding:22px;border-radius:18px}
 .ih-credentials strong {display:block;font-size:14px;font-weight:600;line-height:1.35;margin-top:9px}
 .ih-credentials p:not(.ih-kicker) {font-size:13px;color:#66615e;margin-top:4px}
-.ih-contact {z-index:4;background:rgba(20,20,22,.84);backdrop-filter:blur(26px) saturate(120%);-webkit-backdrop-filter:blur(26px) saturate(120%);padding:clamp(60px,7vw,100px) 0 32px;color:white}
+.ih-contact {z-index:4;background:rgba(20,20,22,.84);-webkit-backdrop-filter:blur(26px) saturate(120%);backdrop-filter:blur(26px) saturate(120%);padding:clamp(60px,7vw,100px) 0 32px;color:white}
 .ih-contact .ih-kicker {color:#d3cfcc}
 .ih-contact .ih-chapter-kicker span{border-color:#ffffff4a}
 .ih-contact .ih-chapter-heading em{color:#fb7185}
