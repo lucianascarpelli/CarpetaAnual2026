@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
-import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, X } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { Footer } from "./Footer";
 import "./gub-case.css";
@@ -36,16 +37,51 @@ const comparisons = [
   { title: "Selección de situación", key: "situation", detail: "Agrupé los casos según el lugar de nacimiento y simplifiqué los títulos, manteniendo los términos legales necesarios para identificar cada situación." },
 ];
 
-function ComparisonImage({ type, item }: { type: "before" | "after"; item: typeof comparisons[number] }) {
-  return <a className={"gc-compare-image gc-compare-" + type} href={base + type + "-" + item.key + ".webp"} target="_blank" rel="noopener noreferrer"
+type Comparison = typeof comparisons[number];
+type CompareSide = "before" | "after";
+
+function ComparisonImage({ type, item, onOpen }: { type: CompareSide; item: Comparison; onOpen: (item: Comparison, side: CompareSide) => void }) {
+  return <button type="button" className={"gc-compare-image gc-compare-" + type}
+    onClick={() => onOpen(item, type)} aria-haspopup="dialog"
     aria-label={(type === "before" ? "Ampliar diseño original: " : "Ampliar rediseño: ") + item.title}>
     <span>{type === "before" ? "Antes / original" : "Después / rediseño"} <ArrowUpRight size={13} aria-hidden="true" /></span>
     <Image name={type + "-" + item.key} alt={(type === "before" ? "Sitio original: " : "Rediseño: ") + item.title} />
-  </a>;
+  </button>;
+}
+
+function ComparisonDialog({ selection, side, onSide, onClose }: { selection: Comparison | null; side: CompareSide; onSide: (side: CompareSide) => void; onClose: () => void }) {
+  const dialog = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    const node = dialog.current;
+    if (!node) return;
+    if (selection && !node.open) node.showModal();
+    if (!selection && node.open) node.close();
+  }, [selection]);
+  return <dialog ref={dialog} className="gc-dialog" aria-labelledby="gc-dialog-heading" onClose={onClose}
+    onClick={e => { if (e.target === e.currentTarget) dialog.current?.close(); }}>
+    {selection && <div className="gc-dialog-inner">
+      <div className="gc-dialog-top">
+        <div><p className="gc-eyebrow">Comparación / gub.uy</p><h2 id="gc-dialog-heading">{selection.title}</h2></div>
+        <button type="button" className="gc-dialog-close" onClick={() => dialog.current?.close()} aria-label="Cerrar comparación"><X size={20} aria-hidden="true"/></button>
+      </div>
+      <div className="gc-switch" role="group" aria-label="Elegir versión de la interfaz">
+        <button type="button" aria-pressed={side === "before"} onClick={() => onSide("before")}>Antes</button>
+        <button type="button" aria-pressed={side === "after"} onClick={() => onSide("after")}>Después</button>
+      </div>
+      <Image name={side + "-" + selection.key} alt={(side === "before" ? "Sitio original: " : "Rediseño: ") + selection.title} className="gc-dialog-image" eager />
+      <p>{selection.detail}</p>
+    </div>}
+  </dialog>;
 }
 
 function CaseContent() {
   const reduced = useReducedMotion();
+  const [selection, setSelection] = useState<Comparison | null>(null);
+  const [side, setSide] = useState<CompareSide>("before");
+  const openComparison = (item: Comparison, selectedSide: CompareSide) => {
+    setSide(selectedSide);
+    setSelection(item);
+  };
   return <article className="gc" aria-label="Case study de gub.uy">
     <motion.header className="gc-hero" initial={reduced ? false : { opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: reduced ? 0 : .6 }}>
       <div className="gc-hero-meta"><span>Product design / UX/UI</span><span>GUB.UY / 2026</span></div>
@@ -113,11 +149,11 @@ function CaseContent() {
       <div className="gc-comparisons">
         {comparisons.map((item,i)=><div className="gc-comparison" key={item.key}>
           <h3><span>0{i+1}.</span> {item.title}</h3>
-          <div className="gc-compare-pair"><ComparisonImage type="before" item={item}/><ComparisonImage type="after" item={item}/></div>
+          <div className="gc-compare-pair"><ComparisonImage type="before" item={item} onOpen={openComparison}/><ComparisonImage type="after" item={item} onOpen={openComparison}/></div>
           <p>{item.detail}</p>
         </div>)}
       </div>
-      <p className="gc-note">Seleccioná una captura para ampliarla.</p>
+      <p className="gc-note">Seleccioná una captura para ampliarla y alternar entre las dos versiones.</p>
     </Section>
 
     <Section id="sistema" className="gc-dark-section">
@@ -150,6 +186,7 @@ function CaseContent() {
         <span>Luciana Scarpelli / 2026</span>
       </div>
     </Section>
+    <ComparisonDialog selection={selection} side={side} onSide={setSide} onClose={() => setSelection(null)} />
   </article>;
 }
 

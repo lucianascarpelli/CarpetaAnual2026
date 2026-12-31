@@ -180,3 +180,32 @@
 @media(prefers-reduced-motion:reduce) {
   .gc-compare-image .gc-image { transition:none; }
 }
+
+/* Subtle, purposeful interaction: enlarge and switch original/redesign. */
+.gc-compare-image { cursor:zoom-in; text-align:left; width:100%; background:transparent; border:0; padding:0; }
+.gc-compare-image span svg { flex:none; transition:transform .2s ease; }
+.gc-compare-image .gc-image { transition:box-shadow .2s ease,border-color .2s ease,transform .2s ease; }
+@media (hover:hover) and (pointer:fine) {
+  .gc-compare-image:hover span { color:var(--brand); }
+  .gc-compare-image:hover span svg { transform:translate(2px,-2px); }
+  .gc-compare-image:hover .gc-image { border-color:#8fa8d2; transform:translateY(-2px); box-shadow:0 8px 20px #142c5420; }
+  .gc-mac-photo .gc-image,.gc-explore .gc-image,.gc-hero-mac { transition:transform .35s cubic-bezier(.22,1,.36,1); }
+  .gc-mac-photo:hover .gc-image { transform:scale(1.025); }
+  .gc-explore:hover .gc-image { transform:translateY(-3px); }
+  .gc-hero-composition:hover .gc-hero-mac { transform:translateY(-4px); }
+}
+.gc-dialog { color:var(--ink); background:var(--paper); padding:0; width:min(920px,calc(100% - 32px)); max-width:none; max-height:90dvh; overflow-y:auto; border:0; border-radius:20px; margin:auto; box-shadow:0 24px 100px #09162c40; }
+.gc-dialog::backdrop { background:#0c1730b5; backdrop-filter:blur(4px); }
+.gc-dialog-inner { padding:clamp(18px,3vw,32px); }
+.gc-dialog-top { display:flex; justify-content:space-between; align-items:flex-start; gap:14px; }
+.gc-dialog h2 { font-size:clamp(26px,3.2vw,38px); }
+.gc-dialog-close { display:grid; place-items:center; width:40px; height:40px; border-radius:50%; border:1px solid #c9d3e1; color:var(--ink); background:white; flex:none; cursor:pointer; }
+.gc-switch { display:inline-flex; border-radius:100px; padding:4px; gap:4px; background:#dfe7f4; margin:20px 0; }
+.gc-switch button { padding:8px 20px; border:0; border-radius:100px; background:transparent; font-size:14px; font-weight:650; color:var(--brand); cursor:pointer; }
+.gc-switch button[aria-pressed="true"] { color:white; background:var(--brand); }
+.gc-dialog button:focus-visible,.gc-compare-image:focus-visible { outline:2px solid var(--brand); outline-offset:4px; }
+.gc-dialog-image { max-height:60dvh; object-fit:contain; border:1px solid #dce1e7; background:white; border-radius:10px; }
+.gc-dialog-inner > p { margin-top:16px; font-size:14px; line-height:1.55; }
+@media(prefers-reduced-motion:reduce) {
+  .gc-compare-image .gc-image,.gc-compare-image span svg,.gc-mac-photo .gc-image,.gc-explore .gc-image,.gc-hero-mac { transition:none !important; transform:none !important; }
+}
