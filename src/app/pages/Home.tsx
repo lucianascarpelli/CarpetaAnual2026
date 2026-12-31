@@ -1,11 +1,24 @@
 import { Hero } from "../components/Hero";
-import { Philosophy } from "../components/Philosophy";
 import { Process } from "../components/Process";
 import { Projects } from "../components/Projects";
 import { Footer } from "../components/Footer";
 import { Navbar } from "../components/Navbar";
 import { About } from "../components/About";
-import { motion, useScroll, useSpring } from "framer-motion";
+import { motion, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
+import { useRef, type ReactNode } from "react";
+
+/** A short, scroll-linked rise with native scrolling, without pinning or stacking content. */
+function RisingSection({ children }: { children: ReactNode }) {
+  const section = useRef<HTMLDivElement>(null);
+  const reduceMotion = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: section, offset: ["start end", "start center"] });
+  const y = useTransform(scrollYProgress, [0, 1], ["8vh", "0vh"]);
+  return <div ref={section} className="relative">
+    <motion.div style={{ y: reduceMotion ? 0 : y }}>
+      {children}
+    </motion.div>
+  </div>;
+}
 
 export function Home() {
   const { scrollYProgress } = useScroll();
@@ -23,15 +36,11 @@ export function Home() {
       />
       <Navbar />
       <main>
-   
         <Hero />
-   
-
-     
         <div style={{ position: "relative", zIndex: 3 }}>
-          <Process />
-          <About />
-          <Projects />
+          <RisingSection><Process /></RisingSection>
+          <RisingSection><About /></RisingSection>
+          <RisingSection><Projects /></RisingSection>
         </div>
       </main>
       <Footer />

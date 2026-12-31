@@ -150,12 +150,14 @@ useEffect(() => {
         {/* GALERÍA EDITORIAL */}
         <section aria-label="Galería del proyecto" className="relative max-w-7xl mx-auto px-6">
           <div className="space-y-8 md:space-y-14">
-            {galleryRows.map((row, rowIndex) => (
-              <div
+            {galleryRows.map((row, rowIndex) => {
+              const squarePair = project.id === "tigo-uruguay" && row.length === 2 &&
+                row.includes("/img/tigo/verano.mp4") && row.includes("/img/tigo/ecocanje.mp4");
+              return <div
                 key={rowIndex}
                 style={{ backgroundImage: `radial-gradient(ellipse at ${rowIndex % 2 === 0 ? "12%" : "88%"} 50%, ${rowIndex % 2 === 0 ? tintA : tintB}40, transparent 72%)` }}
                 className={`grid grid-cols-1 items-start gap-6 md:gap-10 rounded-3xl py-3 md:py-6 ${
-                  row.length === 2 ? "md:grid-cols-12" : ""
+                  squarePair ? "md:grid-cols-2" : row.length === 2 ? "md:grid-cols-12" : ""
                 }`}
               >
                 {row.map((item, column) => {
@@ -166,7 +168,7 @@ useEffect(() => {
                     <figure
                       key={item}
                       className={`min-w-0 m-0 ${
-                        row.length === 2
+                        !squarePair && row.length === 2
                           ? wide ? "md:col-span-7" : "md:col-span-5 md:mt-12"
                           : ""
                       }`}
@@ -175,7 +177,7 @@ useEffect(() => {
                         {video ? (
                           <video src={`${item}#t=0.001`} controls playsInline preload="metadata"
                             aria-label={`${project.title} — video ${index + 1}`}
-                            className="block w-full h-auto" />
+                            className={squarePair ? "block w-full aspect-square object-contain bg-black" : "block w-full h-auto"} />
                         ) : (
                           <img src={item} alt={`${project.title} — pieza ${index + 1}`}
                             loading="lazy" decoding="async"
@@ -185,8 +187,8 @@ useEffect(() => {
                     </figure>
                   );
                 })}
-              </div>
-            ))}
+              </div>;
+            })}
           </div>
         </section>
 
