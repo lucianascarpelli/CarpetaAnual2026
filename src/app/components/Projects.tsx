@@ -9,13 +9,18 @@ import "./projects-shapes.css";
 // All six real project cards travel from the composition to their own grid slots.
 // Coordinates intentionally overlap a little; images retain their proportions via object-fit.
 const shapes = [
-  { x: .295, y: .23, w: .425, h: .445, rotate: -7, radius: [17, 48, 23, 41], layer: 6 },
-  { x: .025, y: .075, w: .36, h: .36, rotate: -12, radius: [50, 50, 50, 50], layer: 2 },
-  { x: .625, y: .05, w: .31, h: .40, rotate: 10, radius: [48, 48, 8, 8], layer: 3 },
-  { x: .045, y: .55, w: .36, h: .335, rotate: -6, radius: [50, 20, 50, 20], layer: 4 },
-  { x: .63, y: .53, w: .33, h: .385, rotate: 10, radius: [50, 50, 50, 50], layer: 5 },
-  { x: .335, y: .61, w: .35, h: .36, rotate: 6, radius: [8, 8, 8, 8], layer: 1 },
+  // The same three geometric silhouettes: square, rectangle, circle.
+  { x: .30, y: .26, w: .40, ratio: 1, rotate: -3, circle: false, layer: 6 },
+  { x: .15, y: .23, w: .48, ratio: 1.62, rotate: -7, circle: false, layer: 1 },
+  { x: .47, y: .16, w: .34, ratio: 1, rotate: 6, circle: false, layer: 2 },
+  { x: .12, y: .42, w: .32, ratio: 1, rotate: -3, circle: true, layer: 4 },
+  { x: .58, y: .41, w: .33, ratio: 1, rotate: 4, circle: true, layer: 5 },
+  { x: .40, y: .51, w: .46, ratio: 1.6, rotate: 5, circle: false, layer: 3 },
 ];
+const thumbnail: Record<string, string> = {
+  "fundacion-usl": "/img/covers/fundacion-usl.webp",
+  "decia-hnos": "/img/covers/decia-hnos.webp",
+};
 const clamp = (n: number) => Math.max(0, Math.min(1, n));
 const mix = (a: number, b: number, t: number) => a + (b - a) * t;
 const smooth = (t: number) => t * t * (3 - 2 * t);
@@ -25,7 +30,7 @@ export function Projects() {
   const intro = useRef<HTMLElement>(null);
   const pile = useRef<HTMLDivElement>(null);
   const reduceMotion = useReducedMotion();
-  const { scrollYProgress } = useScroll({ target: intro, offset: ["start 0.22", "end 0.12"] });
+  const { scrollYProgress } = useScroll({ target: intro, offset: ["start -80px", "end 80px"] });
 
   useLayoutEffect(() => {
     const root = section.current;
@@ -46,7 +51,7 @@ export function Projects() {
         el.style.width = mix(g.w, g.targetW, t) + "px";
         el.style.height = mix(g.h, g.targetH, t) + "px";
         el.style.transform = `translate3d(${mix(g.startX, 0, t)}px,${mix(g.startY, 0, t)}px,0) rotate(${s.rotate * (1 - t)}deg)`;
-        el.style.borderRadius = s.radius.map(r => `calc(${r * (1-t)}% + ${12*t}px)`).join(" ");
+        el.style.borderRadius = s.circle ? `calc(${50*(1-t)}% + ${12*t}px)` : "12px";
         el.style.zIndex = p >= .98 ? "0" : String(s.layer + 10);
         el.style.setProperty("--shape-shadow", String(1 - t));
       }
@@ -61,7 +66,7 @@ export function Projects() {
         if (!s || !el || !a.width || !a.height) return [];
         const b = slot.getBoundingClientRect();
         return [{ element: el, startX: a.left + a.width*s.x - b.left, startY: a.top + a.height*s.y - b.top,
-          w: a.width*s.w, h: a.height*s.h, targetW:b.width, targetH:b.height, i }];
+          w: a.width*s.w, h: a.width*s.w/s.ratio, targetW:b.width, targetH:b.height, i }];
       });
       if (geometry.length) root.classList.add("is-animated");
       draw(scrollYProgress.get());
@@ -96,9 +101,9 @@ export function Projects() {
         <div className="shape-intro-inner max-w-7xl mx-auto">
           <div className="shape-text">
             <p className="text-xs uppercase tracking-[0.22em] text-neutral-300 mb-5">Mi enfoque</p>
-            <h2 className="text-[2.3rem] md:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.05] text-white">
-              Cada proyecto pide<br className="hidden lg:block" />{" "}
-              <span className="text-rose-400 italic font-extrabold">una forma distinta.</span>
+            <h2 className="text-[2.3rem] md:text-5xl lg:text-[3.25rem] font-bold tracking-tight leading-[1.05] text-white">
+              Cada proyecto pide{" "}
+              <span className="text-rose-400 italic font-extrabold block">una forma distinta.</span>
             </h2>
             <p className="mt-6 text-base md:text-xl text-neutral-200 font-light max-w-[470px] leading-relaxed">
               Combino diseño visual, motion, UX/UI y desarrollo para encontrar la mejor manera de dar vida a cada idea.
@@ -129,7 +134,7 @@ export function Projects() {
                     className={`shape-slot relative w-full ${index % 2 === 0 ? "aspect-[41/42] md:aspect-auto md:h-[420px]" : "aspect-[41/30] md:aspect-auto md:h-[300px]"}`}>
                     <div data-shape-cover className="shape-cover">
                       <motion.div layoutId={`card-container-${project.id}`} className="relative w-full h-full overflow-hidden cursor-pointer bg-neutral-100" style={{borderRadius:"inherit"}}>
-                        <motion.img layoutId={`card-img-${project.id}`} src={project.imgcover} alt={project.title} loading="eager"
+                        <motion.img layoutId={`card-img-${project.id}`} src={thumbnail[project.id] ?? project.imgcover} alt={project.title} loading="eager" decoding="async"
                           className="block w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700 ease-out" />
                         <div className="shape-simple-label">{project.title}</div>
                         <div className="shape-grid-overlay absolute inset-0 bg-neutral-900/50 opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-300 z-10 flex flex-col justify-end p-6 backdrop-blur-[1px]">
