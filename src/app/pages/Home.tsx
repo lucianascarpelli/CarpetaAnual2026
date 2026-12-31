@@ -1,15 +1,14 @@
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
-import { ArrowDown, ArrowUpRight, Menu, X, Mail } from "lucide-react";
+import { motion, useReducedMotion, useScroll } from "framer-motion";
+import { ArrowUpRight, Menu, X, Mail } from "lucide-react";
 import { projects } from "../data/projects";
-import { Process } from "../components/Process";
+import { Hero } from "../components/Hero";
 import "./immersive-home.css";
 
 const links = [
   ["projects", "Proyectos"],
   ["about", "Sobre mí"],
-  ["process", "Proceso"],
   ["contacto", "Contacto"],
 ] as const;
 
@@ -46,7 +45,7 @@ function Navigation() {
   },[open]);
 
   return <nav className="ih-nav" aria-label="Navegación principal">
-    <a className="ih-name" href="#hero" onClick={()=>setOpen(false)}><span className="ih-nav-dot"/>Luciana Scarpelli</a>
+    <a className="ih-name" href="#inicio" onClick={()=>setOpen(false)}><span className="ih-nav-dot"/>Luciana Scarpelli</a>
     <div className="ih-nav-links">{links.map(([id,label])=><a key={id} href={"#"+id} aria-current={active===id?"location":undefined}>{label}</a>)}</div>
     <button ref={buttonRef} className="ih-menu-toggle" type="button" onClick={()=>setOpen(v=>!v)} aria-expanded={open} aria-controls="ih-mobile-menu" aria-label={open?"Cerrar menú":"Abrir menú"}>{open?<X size={22}/>:<Menu size={22}/>}</button>
     {open&&<motion.div id="ih-mobile-menu" className="ih-mobile-menu" initial={reduced?false:{opacity:0,y:-8}} animate={{opacity:1,y:0}}>
@@ -57,27 +56,7 @@ function Navigation() {
 }
 
 function Intro() {
-  const reduced = useReducedMotion();
-  const {scrollY} = useScroll();
-  const artY=useTransform(scrollY,[0,800],[0,-40]);
-  return <> <div id="hero" aria-hidden="true"/> <section className="ih-hero" aria-labelledby="ih-title">
-    <div aria-hidden="true" className="ih-atmosphere"><span/><span/><span/><span/></div>
-    <div className="ih-hero-grid">
-      <motion.div className="ih-intro" initial={reduced?false:{opacity:0,y:16}} animate={{opacity:1,y:0}} transition={{duration:.65,ease:[.22,1,.36,1]}}>
-        <p className="ih-kicker"><span className="ih-chip-dot"/>Lic. en Diseño Multimedia</p>
-        <h1 id="ih-title">Hola, soy<br/><span>Luciana<span className="ih-period">.</span></span></h1>
-        <p className="ih-intro-copy">Exploro las posibilidades que surgen del cruce entre diseño, creatividad y tecnología.</p>
-        <div className="ih-actions"><a className="ih-primary" href="#projects">Ver proyectos <ArrowDown size={17}/></a><a className="ih-secondary" href="#about">Sobre mí <ArrowUpRight size={17}/></a></div>
-      </motion.div>
-      <motion.div className="ih-hero-art" aria-hidden="true" style={{y:reduced?0:artY}}>
-        <div className="ih-orbit ih-orbit-one"/><div className="ih-orbit ih-orbit-two"/><div className="ih-orbit ih-orbit-three"/>
-        <div className="ih-art-blob"/><div className="ih-art-square"/><div className="ih-art-ring"/>
-        <span className="ih-cross ih-cross-a">+</span><span className="ih-cross ih-cross-b">+</span>
-        <span className="ih-art-caption">Diseño · Motion · UX/UI · Web</span>
-      </motion.div>
-    </div>
-    <div className="ih-hero-foot"><span>Portfolio / Luciana Scarpelli</span><a href="#projects">Deslizá para explorar <ArrowDown size={15}/></a></div>
-  </section></>;
+  return <><div id="inicio" aria-hidden="true"/><div className="ih-hero-stage"><Hero/></div></>;
 }
 
 function ChapterHeading({num,label,children,copy}: {num:string;label:string;children:React.ReactNode;copy?:string}) {
@@ -88,28 +67,53 @@ function ChapterHeading({num,label,children,copy}: {num:string;label:string;chil
   </motion.header>;
 }
 
-function ProjectStack() {
+const disciplines = [
+  {id:"all",label:"Todos",shape:"all",projects:[]},
+  {id:"ux",label:"UX/UI",shape:"screen",projects:["gub-uy","quien-para","decia-hnos"]},
+  {id:"web",label:"Web",shape:"rect",projects:["fundacion-usl","decia-hnos"]},
+  {id:"motion",label:"Motion / audiovisual",shape:"circle",projects:["fundacion-usl","camino-de-la-cosecha","tigo-uruguay"]},
+  {id:"visual",label:"Diseño visual",shape:"square",projects:["fundacion-usl","quien-para","camino-de-la-cosecha","tigo-uruguay"]},
+] as const;
+
+function ProjectGallery() {
+  const [discipline,setDiscipline] = useState<(typeof disciplines)[number]["id"]>("all");
+  const reduced = useReducedMotion();
+  const selection = disciplines.find(d=>d.id===discipline)!;
+  const visible = projects.filter(p=>discipline==="all" || (selection.projects as readonly string[]).includes(p.id));
   return <section id="projects" className="ih-panel ih-work">
     <div className="ih-shell">
       <ChapterHeading num="01" label="Portfolio" copy="Una selección de trabajos académicos y profesionales en diseño visual, experiencias digitales y desarrollo web.">Proyectos <em>seleccionados.</em></ChapterHeading>
-      <div className="ih-stack">
-        {projects.map((project,index)=>{
-          const style={"--wash":(project.palette?.[1]??"#c8b3c3")+"55","--accent":project.palette?.[0]??"#fb7185","--stack-index":index+1} as CSSProperties;
-          return <article key={project.id} className={"ih-project-card"+(index%2?" ih-project-alt":"")} style={style}>
-            <Link to={"/proyecto/"+project.id} className="ih-project-link" aria-label={"Ver el proyecto "+project.title}>
-              <div className="ih-project-media">
-                <img src={project.imgcover} alt={project.title} className={"ih-project-image "+(index%2?"ih-wide":"ih-tall")} loading={index===0?"eager":"lazy"} decoding="async"/>
+      <div className="ih-filter-area" id="process">
+        <div className="ih-filter-copy">
+          <h3>Que cada proyecto encuentre su forma.</h3>
+          <p>No parto siempre de las mismas herramientas ni de una única disciplina. Me interesa explorar diferentes maneras de abordar una idea.</p>
+        </div>
+        <div className="ih-discipline-controls" role="group" aria-label="Explorar proyectos por disciplina">
+          <span className="ih-filter-label">Explorar por disciplina</span>
+          <div className="ih-filters">
+            {disciplines.map(d=><button key={d.id} type="button" onClick={()=>setDiscipline(d.id)} aria-pressed={discipline===d.id} className="ih-filter">
+              <span className={"ih-filter-icon ih-shape-"+d.shape} aria-hidden="true">
+                {discipline===d.id&&<motion.span layoutId="discipline-form" className="ih-active-form" transition={reduced?{duration:0}:{type:"spring", stiffness:260,damping:26}} />}
+              </span>{d.label}
+            </button>)}
+          </div>
+        </div>
+      </div>
+      <div className={"ih-gallery"+(discipline==="all"?"":" ih-gallery-filtered")} aria-label="Galería de proyectos">
+        {visible.map(project=>{
+          const index=projects.findIndex(p=>p.id===project.id);
+          return <motion.article key={project.id} className="ih-tile" layout={!reduced} transition={{duration:reduced?0:.32}} initial={reduced?false:{opacity:.65,y:12}} animate={{opacity:1,y:0}}>
+            <Link to={"/proyecto/"+project.id} className="ih-tile-link" aria-label={"Ver el proyecto "+project.title}>
+              <div className={"ih-tile-visual "+(index%2?"ih-wide":"ih-tall")}>
+                <img src={project.imgcover} alt={project.title} loading={index===0?"eager":"lazy"} decoding="async" />
+                <span className="ih-tile-hover"><span>{project.category.replace(/\s*\|\s*/g," · ")}</span><span className="ih-tile-arrow"><ArrowUpRight size={23}/></span></span>
               </div>
-              <div className="ih-project-info">
-                <div className="ih-card-meta"><span>{String(index+1).padStart(2,"0")} / {String(projects.length).padStart(2,"0")}</span><span>{project.year}</span></div>
-                <div><p className="ih-project-category">{project.category.replace(/\s*\|\s*/g," · ")}</p><h3>{project.title}</h3><p className="ih-project-need">{project.need}</p></div>
-                <div className="ih-project-cta"><span>Ver proyecto</span><span className="ih-arrow-circle"><ArrowUpRight size={23}/></span></div>
-              </div>
+              <div className="ih-tile-caption"><span>{project.title}</span><span className="ih-tile-year">{project.year}</span></div>
             </Link>
-          </article>
+          </motion.article>;
         })}
       </div>
-      <p className="ih-end-note"><span>06 / 06</span> <span>Diseño, tecnología y comunicación visual.</span></p>
+      <p className="ih-end-note" aria-live="polite"><span>{String(visible.length).padStart(2,"0")} / {String(projects.length).padStart(2,"0")}</span><span>{discipline==="all"?"Diseño, tecnología y comunicación visual.":selection.label+" · Proyectos relacionados"}</span></p>
     </div>
   </section>;
 }
@@ -151,27 +155,23 @@ function AboutChapter() {
 function Contact() {
   return <footer id="contacto" className="ih-panel ih-contact">
     <div className="ih-shell">
-      <ChapterHeading num="04" label="Contacto">¿Tenés un proyecto<br/><em>en mente?</em></ChapterHeading>
+      <ChapterHeading num="03" label="Contacto">¿Tenés un proyecto<br/><em>en mente?</em></ChapterHeading>
       <div className="ih-contact-row">
         <a href="mailto:lucianascarpelli2004@gmail.com" className="ih-email">lucianascarpelli2004@gmail.com <ArrowUpRight size={23}/></a>
         <div className="ih-contact-links"><span>Conectar</span><a href="mailto:lucianascarpelli2004@gmail.com" aria-label="Enviar correo"><Mail size={20}/></a><a href="https://uy.linkedin.com/in/luciana-scarpelli-29a989277" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">In</a></div>
       </div>
-      <div className="ih-contact-foot"><p>© {new Date().getFullYear()} Luciana Scarpelli. Todos los derechos reservados.</p><a href="#hero">Volver arriba ↑</a></div>
+      <div className="ih-contact-foot"><p>© {new Date().getFullYear()} Luciana Scarpelli. Todos los derechos reservados.</p><a href="#inicio">Volver arriba ↑</a></div>
     </div>
   </footer>;
 }
 
 export function Home() {
-  return <div className="ih">
+  return <div className="ih font-sans">
     <Navigation/>
     <main className="ih-main">
       <Intro/>
-      <ProjectStack/>
+      <ProjectGallery/>
       <AboutChapter/>
-      <div className="ih-panel ih-process">
-        <div className="ih-process-label"><p className="ih-kicker ih-chapter-kicker"><span>03</span> Proceso</p></div>
-        <Process/>
-      </div>
       <Contact/>
     </main>
   </div>;
