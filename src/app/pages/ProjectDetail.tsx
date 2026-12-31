@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import { ArrowLeft } from "lucide-react";
 import { projects } from "../data/projects";
 import { Footer } from "../components/Footer";
+import { GubCaseStudy } from "../components/GubCaseStudy";
 import { useEffect } from "react";
 
 export function ProjectDetail() {
@@ -25,6 +26,10 @@ useEffect(() => {
   }
   
 
+  if (project.id === "gub-uy") {
+    return <GubCaseStudy />;
+  }
+
   const isVideo = (file: string) =>
     file.endsWith(".mp4") ||
     file.endsWith(".webm") ||
@@ -34,7 +39,6 @@ useEffect(() => {
   // Las composiciones se vinculan a los archivos, no a sus índices.
   const layouts: Record<string, string[][]> = {
     "fundacion-usl": [["/img/fusl/VIDEO PRESENTACION .mp4"], ["/img/fusl/sitio web fusl.mp4"], ["/img/fusl/IMAGEN_1.jpg", "/img/fusl/IMAGEN_3.jpg"], ["/img/fusl/IMAGEN_2.png"], ["/img/fusl/IMAGEN_4.jpg"]],
-    "amora": [["/img/amora/AMORA4.webp"], ["/img/amora/AMORA1.webp", "/img/amora/AMORA3.webp"], ["/img/amora/AMORA2.webp"], ["/img/amora/AMORA5.webp", "/img/amora/AMORA6.webp"]],
     "quien-para": [["/img/quienpara/Quienpara1.webp", "/img/quienpara/Quienpara2.webp"], ["/img/quienpara/Quienpara3.webp", "/img/quienpara/Quienpara4.webp"]],
     "camino-de-la-cosecha": [["/img/caminodelacosecha/camino2.webp", "/img/caminodelacosecha/camino1.webp"], ["/img/caminodelacosecha/camino3.webp", "/img/caminodelacosecha/camino4.webp"], ["/img/caminodelacosecha/camino7.mp4"]],
     "tigo-uruguay": [["/img/tigo/reels.mp4"], ["/img/tigo/verano.mp4", "/img/tigo/ecocanje.mp4"], ["/img/tigo/via-publica.webp"]],

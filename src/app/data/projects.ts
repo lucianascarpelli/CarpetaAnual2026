@@ -17,6 +17,22 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    id: "gub-uy",
+    palette: ["#24468F", "#B6C1DA"],
+    title: "gub.uy — Renovación de cédula",
+    category: "PRODUCT DESIGN | UX/UI | RESEARCH",
+    img: "/img/gubuy/cover.webp",
+    imgcover: "/img/gubuy/cover.webp",
+    need: "Facilitar el acceso a la renovación de cédula.",
+    tools: ["Figma", "FigJam", "Maze", "UX Research"],
+    process: "Auditoría heurística, tree testing, prototipado, design system, UX Writing, accesibilidad y validación.",
+    year: "2026",
+    client: "Proyecto académico · Coderhouse",
+    pieces: "Investigación, arquitectura, sistema de diseño y prototipo interactivo",
+    description: "Rediseño académico del recorrido de renovación de cédula: de encontrar el trámite a acceder al sistema de reservas.",
+    gallery: [],
+  },
+  {
     id: "fundacion-usl",
     palette: ["#83b5f4", "#ffc76b"],
     title: "Fundación Uruguay Sin Limites",
@@ -59,50 +75,6 @@ export const projects: Project[] = [
    
       "/img/fusl/IMAGEN_4.jpg",
       "/img/fusl/IMAGEN_3.jpg",
-    ],
-  },
-
-  {
-    id: "amora",
-    palette: ["#c7a88f", "#a9b5a0"],
-
-    title: "Amora",
-
-    category: "DISEÑO GRÁFICO | BRANDING | DISEÑO WEB",
-
-    img: "/img/amora/AMORA4.webp",
-
-    imgcover: "/img/amora/AMORA7.webp",
-
-    need:
-      "Construir una identidad visual y experiencia digital para una marca ficticia de skincare basada en ingredientes naturales.",
-
-    tools: [
-      "Adobe Illustrator",
-      "Adobe Photoshop",
-      "Figma",
-    ],
-
-    process:
-      "Desarrollé el sistema visual completo de la marca, incluyendo logotipo, recursos gráficos, packaging y lineamientos estéticos. Posteriormente diseñé una landing page alineada con la identidad visual, priorizando una experiencia limpia, minimalista y centrada en el producto. El proyecto combinó branding y diseño digital.",
-
-    year: "2023",
-
-    client: "Amora - Marca ficticia",
-
-    pieces:
-      "Branding, Packaging, Recursos gráficos, Landing page",
-
-    description:
-      "Amora es un proyecto conceptual de branding y diseño digital centrado en la creación de una marca de skincare enfocada en ingredientes naturales y una estética limpia. El objetivo fue explorar cómo traducir valores como pureza, suavidad y confianza en una identidad visual coherente y adaptable tanto a packaging como a entornos digitales.",
-
-    gallery: [
-   
-      "/img/amora/AMORA1.webp",
-      "/img/amora/AMORA2.webp",
-      "/img/amora/AMORA3.webp",
-      "/img/amora/AMORA5.webp",
-      "/img/amora/AMORA6.webp",
     ],
   },
 
