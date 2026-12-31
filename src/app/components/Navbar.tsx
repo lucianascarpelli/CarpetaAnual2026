@@ -5,7 +5,6 @@ import { useState } from "react";
 const links = [
   { id: "projects", label: "Proyectos" },
   { id: "about", label: "Sobre mí" },
-  { id: "process", label: "Proceso" },
   { id: "contacto", label: "Contacto" },
 ];
 

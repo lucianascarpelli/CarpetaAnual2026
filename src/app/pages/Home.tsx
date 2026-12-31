@@ -1,5 +1,4 @@
 import { Hero } from "../components/Hero";
-import { Process } from "../components/Process";
 import { Projects } from "../components/Projects";
 import { Footer } from "../components/Footer";
 import { Navbar } from "../components/Navbar";
@@ -41,9 +40,8 @@ export function Home() {
       <main>
         <Hero />
         <div style={{ position: "relative", zIndex: 3 }}>
-          <RisingSection><Process /></RisingSection>
-          <RisingSection><About /></RisingSection>
           <RisingSection><Projects /></RisingSection>
+          <RisingSection><About /></RisingSection>
         </div>
       </main>
       <Footer />

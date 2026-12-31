@@ -1,0 +1,56 @@
+.shape-portfolio { --grid-reveal: 1; }
+.shape-intro {
+  background: rgba(10,10,10,.84);
+  backdrop-filter: blur(7px);
+  -webkit-backdrop-filter: blur(7px);
+  padding: 64px 48px 44px;
+}
+.shape-intro-inner {
+  display: grid;
+  grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr);
+  align-items: center;
+  gap: clamp(22px, 4vw, 70px);
+  min-height: clamp(440px, 67vh, 620px);
+}
+.shape-text { position: relative; z-index: 1; }
+.shape-pile { position: relative; width: 100%; aspect-ratio: 1.31; max-width: 660px; margin-inline: auto; }
+.shape-grid { position: relative; overflow: visible; }
+.shape-project { pointer-events: none; }
+.shape-cover {
+  position: absolute;
+  transform-origin: 50% 50%;
+  left: 0; top: 0;
+  width: 100%; height: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+  pointer-events: auto;
+  box-shadow: 0 12px 30px rgba(0,0,0,calc(var(--shape-shadow,0) * .22));
+  outline: 1px solid rgba(255,255,255,calc(var(--shape-shadow,0)*.17));
+}
+.shape-cover:focus-within { outline: 2px solid #fb7185; }
+.shape-caption { pointer-events: auto; opacity: var(--grid-reveal); }
+.shape-grid-heading { opacity: var(--grid-reveal); }
+.shape-simple-label { display: none; }
+.shape-portfolio.is-animated:not(.is-unfolded) .shape-caption { pointer-events: none; }
+.shape-portfolio.is-animated:not(.is-unfolded) .shape-grid-overlay { display: none; }
+.shape-portfolio.is-animated:not(.is-unfolded) .shape-simple-label {
+  display: block; position: absolute; inset: auto 0 0;
+  padding: 12px 15px; font-size: 12px; line-height: 1.2; font-weight: 600;
+  color: white; background: linear-gradient(transparent, rgba(0,0,0,.78));
+  opacity: 0; transition: opacity .2s;
+}
+.shape-portfolio.is-animated:not(.is-unfolded) .shape-cover:hover .shape-simple-label,
+.shape-portfolio.is-animated:not(.is-unfolded) .shape-project:focus-visible .shape-simple-label { opacity: 1; }
+.shape-project:focus-visible { pointer-events: auto; }
+@media (max-width: 767px) {
+  .shape-intro { padding: 44px 24px 22px; }
+  .shape-intro-inner { display: flex; flex-direction: column; align-items: stretch; gap: 24px; min-height: 0; }
+  .shape-pile { max-width: 490px; aspect-ratio: 1.34; }
+  .shape-grid { padding-top: 50px; }
+  .shape-grid-heading { margin-bottom: 34px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .shape-pile { display: none; }
+  .shape-intro-inner { display: block; min-height: 0; padding-block: 28px; }
+  .shape-cover { transform: none !important; }
+}
