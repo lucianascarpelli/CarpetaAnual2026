@@ -31,7 +31,7 @@ export function Projects() {
               <Link
                 to={`/proyecto/${project.id}`}
                 key={project.id}
-                className="group block rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-neutral-900"
+                className="group block w-full rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-neutral-900"
               >
                 <motion.div
                   layoutId={`card-container-${project.id}`}
@@ -40,7 +40,7 @@ export function Projects() {
                   viewport={{ once: true, margin: "-50px" }}
                   transition={{ duration: 0.5, delay: index * 0.1 }}
                   style={{ aspectRatio: index % 2 === 0 ? "41 / 42" : "41 / 30" }}
-                  className="relative overflow-hidden rounded-xl cursor-pointer bg-neutral-100"
+                  className="relative w-full overflow-hidden rounded-xl cursor-pointer bg-neutral-100"
                 >
                   <div className="absolute inset-0 bg-neutral-900/50 opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-300 z-10 flex flex-col justify-end p-6 backdrop-blur-[1px]">
                     {/* Quick tools preview on hover */}
