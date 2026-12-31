@@ -1,98 +1,158 @@
 import { Link } from "react-router-dom";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import { motion, useReducedMotion } from "framer-motion";
+import type { ReactNode } from "react";
 import { Footer } from "./Footer";
+import "./gub-case.css";
 
 const base = "/img/gubuy/";
 const proto = "https://www.figma.com/proto/tSHkzSnp4rrqDN4oIToDXJ/gub.uy?node-id=2001-29";
-const panels = [
-  ["01", 1130, "Renovar tu cédula, con menos vueltas. Rediseño del recorrido de renovación de cédula de identidad."],
-  ["02", 510, "El desafío: un trámite público debería ser fácil de usar. Contexto, rol, alcance y herramientas."],
-  ["03", 716, "Investigación: tiempo mediano de la primera tarea, 2 minutos 49 segundos. Solo 4 de 8 llegaron al destino; todas volvieron atrás. 4 de 8 probaron otras letras en el listado alfabético. Tree testing sobre un árbol acotado, sin buscador."],
-  ["04", 795, "Arquitectura y exploración: búsqueda, renovación, situación, requisitos y acceso a la reserva. Wireframe y diseño de alta fidelidad."],
-  ["05", 1210, "Diseño de interfaz: mockup de escritorio y acercamientos del buscador, la reserva, la ficha y las aclaraciones."],
-  ["06", 1185, "Algunos cambios clave: la entrada al portal da protagonismo al buscador y acceso directo al listado; la ficha reorganiza la información en pasos; la selección agrupa los casos por lugar de nacimiento y simplifica los títulos."],
-  ["07", 690, "Design system y accesibilidad: variables, componentes, estados, microcopy en voseo uruguayo, contraste y navegación por teclado."],
-  ["08", 770, "Validación en Maze: 21 de 21 tareas completadas, siete personas, 0% abandono. Los clics se concentraron en la tarjeta de renovación. No se evaluaron el pago ni la reserva efectivos."],
-  ["09", 470, "Conclusión: diseñar para que la tecnología no sea una barrera. Una buena experiencia requiere claridad, confianza y respeto por distintos contextos de uso."],
-] as const;
 
 function Image({ name, alt, className = "", eager = false }: { name: string; alt: string; className?: string; eager?: boolean }) {
-  return <img src={base + name + ".webp"} alt={alt} loading={eager ? "eager" : "lazy"} decoding="async" className={"block w-full h-auto " + className} />;
+  return <img src={base + name + ".webp"} alt={alt} loading={eager ? "eager" : "lazy"} decoding="async" className={"gc-image " + className}/>;
 }
-function Head({ number, label, title, dark = false }: { number: string; label: string; title: string; dark?: boolean }) {
-  return <div className="space-y-3"><p className={"font-semibold text-[11px] uppercase tracking-widest " + (dark ? "text-blue-100" : "text-[#24468f]")}>{number} / {label}</p><h2 className={"font-bold text-3xl leading-[1.08] tracking-tight " + (dark ? "text-white" : "text-[#101928]")}>{title}</h2></div>;
+
+function Section({ children, className = "", id }: { children: ReactNode; className?: string; id: string }) {
+  const reduced = useReducedMotion();
+  return <motion.section id={id} className={"gc-section " + className}
+    initial={reduced ? false : { opacity: .25, y: 18 }}
+    whileInView={{ opacity: 1, y: 0 }}
+    viewport={{ once: true, amount: "some" }}
+    transition={{ duration: reduced ? 0 : .55, ease: [0.22, 1, 0.36, 1] }}>
+    {children}
+  </motion.section>;
 }
-const paragraph = "text-base leading-relaxed text-[#536581]";
-function MobileCase() {
-  return <div className="md:hidden text-[#162b48]">
-    <section className="bg-[#f8f9fb] px-5 pt-6 pb-8">
-      <div className="flex items-center justify-between text-[10px] font-medium border-b border-slate-200 pb-4"><span>PRODUCT DESIGN / UX/UI</span><span>GUB.UY / 2026</span></div>
-      <h1 className="mt-6 text-[2.6rem] leading-[1.04] tracking-tight font-bold text-[#101928]">Renovar tu cédula,<br/><span className="text-[#24468f]">con menos vueltas.</span></h1>
-      <div className="relative mt-7 rounded-2xl bg-[#24468f] pt-5 pb-6 px-4">
-        <Image name="mac-hero" alt="MacBook con captura del prototipo de gub.uy" eager />
-        <p className="text-white font-bold text-3xl mt-2">gub.uy</p><p className="text-blue-100 text-sm mt-1">Rediseño del recorrido de renovación de cédula de identidad.</p>
-      </div>
-      <p className="mt-4 text-xs text-slate-600">Luciana Scarpelli · Proyecto académico · Coderhouse</p>
-    </section>
-    <section className="bg-white px-5 py-10 space-y-5">
-      <Head number="01" label="El desafío" title="Un trámite público debería ser fácil de usar."/>
-      <p className={paragraph}>gub.uy reúne miles de trámites. El desafío fue simplificar una situación cotidiana: encontrar la renovación del documento, saber qué llevar y acceder al sistema de reservas sin perderse en el camino.</p>
-      <dl className="border-t border-slate-200 pt-5 grid gap-4">
-        {[["Mi rol","UX/UI · Research · Prototipado"],["Alcance","Desktop · Renovación de cédula"],["Herramientas","Figma · FigJam · Maze"]].map(([a,b])=><div key={a}><dt className="text-[10px] font-bold text-[#24468f] uppercase">{a}</dt><dd className="mt-1 text-sm">{b}</dd></div>)}
-      </dl>
-    </section>
-    <section className="bg-[#edf3fc] px-5 py-10 space-y-6">
-      <Head number="02" label="Investigación" title="El problema empieza antes de la reserva."/>
-      <p className={paragraph}>Auditoría heurística, mapa de experiencia y tree testing de la arquitectura original.</p>
-      <div className="bg-[#142c54] rounded-2xl p-5 text-white"><strong className="text-5xl leading-none">2 min 49 s</strong><p className="mt-4 text-sm leading-relaxed">Tiempo mediano de la primera tarea. Solo 4 de 8 llegaron al destino; todas volvieron atrás.</p></div>
-      <div className="rounded-2xl bg-white p-5 space-y-3"><h3 className="font-bold text-xl">El listado alfabético no alcanzaba.</h3><p className="text-4xl tracking-wider font-bold text-[#24468f]">C · R · U</p><p className="font-semibold">4 de 8 probaron otras letras.</p><p className={paragraph}>En un catálogo con miles de trámites, había que anticipar el nombre oficial: Documento Nacional de Identidad.</p></div>
-      <p className="text-sm leading-relaxed">Tree testing sobre un árbol acotado, sin buscador. Prioricé una entrada directa al trámite y una navegación más clara.</p>
-    </section>
-    <section className="bg-white px-5 py-10 space-y-6">
-      <Head number="03" label="Arquitectura y exploración" title="De la búsqueda a la acción."/>
-      <p className={paragraph}>Una ruta principal por el buscador y una alternativa por el listado alfabético. El recorrido termina al acceder a la reserva.</p>
-      <ol className="space-y-3 border-l-2 border-blue-200 ml-3 pl-4">
-        {["Buscar trámite","Elegir renovación","Seleccionar situación","Consultar requisitos","Acceder a reserva"].map((a,i)=><li key={a} className="flex items-center gap-3 font-medium text-sm"><span className="flex items-center justify-center rounded-full text-white bg-[#24468f] w-6 h-6 text-xs -ml-7">{i+1}</span>{a}</li>)}
-      </ol>
-      <div className="rounded-2xl bg-[#edf3fc] p-4 space-y-3"><Image name="wire" alt="Wireframe de selección de situación" className="rounded-xl"/><h3 className="font-bold">Wireframe de exploración</h3><p className="text-sm text-[#536581]">Probé distintas formas de agrupar los casos.</p></div>
-      <div className="rounded-2xl bg-[#dce7f8] p-4 space-y-3"><Image name="situation" alt="Diseño de alta fidelidad de la selección de situación" className="rounded-xl"/><h3 className="font-bold">La situación de cada persona</h3><p className="text-sm text-[#536581]">Requisitos específicos sin mezclar situaciones.</p></div>
-    </section>
-    <section className="bg-[#f8f9fb] px-5 py-10 space-y-6">
-      <Head number="04" label="Diseño de interfaz" title="Lo importante, en el momento justo."/>
-      <p className={paragraph}>Una identidad institucional reconocible, con una navegación más enfocada en cada tarea.</p>
-      <Image name="mac-2" alt="MacBook con la página de requisitos y acceso a reserva" className="rounded-2xl" />
-      <div className="bg-[#142c54] rounded-2xl p-4 text-white space-y-3"><h3 className="text-sm font-semibold">01 / BUSCAR</h3><Image name="search" alt="Acercamiento al buscador del rediseño"/><p className="text-sm">Una acción principal evidente.</p></div>
-      <div className="bg-[#dce7f8] rounded-2xl p-4 space-y-3"><h3 className="text-sm font-semibold">02 / RESERVAR</h3><Image name="reserve" alt="Acercamiento a la tarjeta Reservá tu audiencia"/></div>
-      <div className="bg-[#24468f] rounded-2xl p-4 text-white space-y-3"><Image name="ficha" alt="Ficha de renovación del documento" className="rounded-lg"/><h3 className="font-bold text-lg">Entendé cómo seguir.</h3><p className="text-sm">Pasos y requisitos antes de continuar.</p></div>
-      <div className="rounded-2xl bg-white p-4 space-y-3"><h3 className="font-bold text-lg">Información que evita malentendidos</h3><Image name="access" alt="Aviso de presencialidad en la página de requisitos"/><p className="text-sm text-[#536581]">Aclaraciones junto a la acción, en lenguaje directo.</p></div>
-    </section>
-    <section className="bg-[#f8f9fb] px-5 pt-4 pb-10 space-y-6">
-      <Head number="05" label="Antes y después" title="Algunos cambios clave."/>
-      <p className={paragraph}>Tres ejemplos de cómo el rediseño ayuda a orientarse antes de iniciar la reserva.</p>
-      {[["Trámites y servicios","home","El buscador gana protagonismo; el listado alfabético tiene un acceso claro y los recursos secundarios dejan de competir con la búsqueda."],["Ficha de renovación","ficha","Reorganicé la información en pasos y aclaraciones, con un botón visible para consultar los requisitos de cada situación."],["Selección de situación","situation","Agrupé los casos según el lugar de nacimiento y simplifiqué los títulos, manteniendo los términos legales necesarios para identificar cada situación."]].map(([title,key,detail],i)=><div key={key} className="space-y-3"><h3 className="font-bold text-xl">0{i+1} · {title}</h3><div className="grid grid-cols-2 gap-2 items-start"><a href={base+"before-"+key+".webp"} target="_blank" rel="noopener noreferrer" className="block space-y-2"><p className="text-[10px] font-semibold text-[#536581]">ANTES / ORIGINAL</p><Image name={"before-"+key} alt={"Sitio original: "+title+"; tocar para ampliar"} className="rounded-lg border border-slate-200"/></a><a href={base+"after-"+key+".webp"} target="_blank" rel="noopener noreferrer" className="block space-y-2"><p className="text-[10px] font-semibold text-[#24468f]">DESPUÉS / REDISEÑO</p><Image name={"after-"+key} alt={"Rediseño: "+title+"; tocar para ampliar"} className="rounded-lg border border-slate-200"/></a></div><p className="text-sm leading-relaxed">{detail}</p></div>)}
-    </section>
-    <section className="bg-[#142c54] text-white px-5 py-10 space-y-6">
-      <Head number="06" label="Design system y accesibilidad" title="Una interfaz, un lenguaje." dark/>
-      <p className="text-blue-100 leading-relaxed">Variables y componentes con estados consistentes, microcopy en voseo uruguayo y una auditoría de contraste, foco visible y activación por teclado.</p>
-      <div className="grid grid-cols-9 gap-0.5">{["#b6c1da","#92a3c7","#6d84b4","#4965a2","#24468f","#1e3a77","#182f5f","#122348","#0c1730"].map(c=><div key={c} title={c} style={{background:c}} className="h-12 rounded-sm"/>)}</div>
-      <div className="p-4 bg-white text-[#162b48] rounded-xl space-y-3"><h3 className="font-bold">Estados de interacción</h3><Image name="button" alt="Botones en sus estados default, hover, focus y disabled"/></div>
-      <div className="p-4 bg-white text-[#162b48] rounded-xl space-y-3"><h3 className="font-bold">Feedback y UX Writing</h3><Image name="alert" alt="Variantes de alertas informativa, advertencia, error y éxito"/></div>
-    </section>
-    <section className="bg-white px-5 py-10 space-y-6">
-      <Head number="07" label="Validación con usuarios" title="El recorrido funcionó."/>
-      <p className={paragraph}>Prueba no moderada en Maze, con siete participantes y tres tareas sobre el prototipo de escritorio.</p>
-      <div className="bg-[#edf3fc] rounded-2xl p-5"><strong className="text-6xl leading-none text-[#24468f]">21/21</strong><p className="text-xl font-bold mt-3">tareas completadas</p><div className="border-t border-slate-300 pt-3 mt-4 flex justify-between font-semibold"><span>7 personas</span><span>0% abandono</span></div></div>
-      <div className="bg-[#edf3fc] rounded-2xl p-4 space-y-3"><Image name="heat" alt="Heatmap de los resultados de búsqueda: clics concentrados en la tarjeta de renovación" className="rounded-lg"/><h3 className="font-bold">Encontraron lo que buscaban.</h3><p className="text-sm text-[#536581]">Las 7 personas llegaron a la ficha correcta. Los clics se concentraron en la tarjeta de renovación.</p></div>
-      <p className="text-sm text-[#536581]">Las tres tareas terminaban al llegar a la información o al sistema de reservas. No se evaluaron el pago ni la reserva efectivos.</p>
-    </section>
-    <section className="bg-[#24468f] text-white px-5 py-10 space-y-5">
-      <Head number="08" label="Conclusión" title="Diseñar para que la tecnología no sea una barrera." dark/>
-      <p className="text-blue-100 leading-relaxed">Este proyecto me permitió pasar de observar un problema a tomar decisiones fundamentadas y probarlas con personas reales. Comprendí que un servicio público requiere claridad, confianza y respeto por distintos contextos de uso.</p>
-      <a href={proto} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 font-semibold underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">Ver prototipo interactivo <ArrowUpRight size={20} aria-hidden="true"/></a>
-      <p className="text-xs text-blue-100 border-t border-white/30 pt-4">LUCIANA SCARPELLI / 2026</p>
-    </section>
+
+function Heading({ number, label, children, description }: { number: string; label: string; children: ReactNode; description?: string }) {
+  return <div className={"gc-heading" + (description ? " gc-heading-split" : "")}>
+    <div><p className="gc-eyebrow">{number} / {label}</p><h2>{children}</h2></div>
+    {description && <p className="gc-heading-copy">{description}</p>}
   </div>;
 }
+
+const comparisons = [
+  { title: "Trámites y servicios", key: "home", detail: "El buscador gana protagonismo; el listado alfabético tiene un acceso claro y los recursos secundarios dejan de competir con la búsqueda." },
+  { title: "Ficha de renovación", key: "ficha", detail: "Reorganicé la información en pasos y aclaraciones, con un botón visible para consultar los requisitos de cada situación." },
+  { title: "Selección de situación", key: "situation", detail: "Agrupé los casos según el lugar de nacimiento y simplifiqué los títulos, manteniendo los términos legales necesarios para identificar cada situación." },
+];
+
+function ComparisonImage({ type, item }: { type: "before" | "after"; item: typeof comparisons[number] }) {
+  return <a className={"gc-compare-image gc-compare-" + type} href={base + type + "-" + item.key + ".webp"} target="_blank" rel="noopener noreferrer"
+    aria-label={(type === "before" ? "Ampliar diseño original: " : "Ampliar rediseño: ") + item.title}>
+    <span>{type === "before" ? "Antes / original" : "Después / rediseño"} <ArrowUpRight size={13} aria-hidden="true" /></span>
+    <Image name={type + "-" + item.key} alt={(type === "before" ? "Sitio original: " : "Rediseño: ") + item.title} />
+  </a>;
+}
+
+function CaseContent() {
+  const reduced = useReducedMotion();
+  return <article className="gc" aria-label="Case study de gub.uy">
+    <motion.header className="gc-hero" initial={reduced ? false : { opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: reduced ? 0 : .6 }}>
+      <div className="gc-hero-meta"><span>Product design / UX/UI</span><span>GUB.UY / 2026</span></div>
+      <h1>Renovar tu cédula,<span>con menos vueltas.</span></h1>
+      <div className="gc-hero-composition">
+        <div className="gc-hero-caption"><strong>gub.uy</strong><p>Rediseño del recorrido de renovación de cédula de identidad.</p></div>
+        <Image name="mac-hero" alt="MacBook con la página de trámites y servicios del prototipo de gub.uy" className="gc-hero-mac" eager />
+      </div>
+      <p className="gc-credit">Luciana Scarpelli · Proyecto académico · Coderhouse</p>
+    </motion.header>
+
+    <Section id="desafio" className="gc-context">
+      <Heading number="01" label="El desafío" description="gub.uy reúne miles de trámites. El desafío fue simplificar una situación cotidiana: encontrar la renovación del documento, saber qué llevar y acceder al sistema de reservas sin perderse en el camino.">
+        Un trámite público debería ser fácil de usar.
+      </Heading>
+      <dl className="gc-meta-grid">
+        <div><dt>Mi rol</dt><dd>UX/UI · Research · Prototipado</dd></div>
+        <div><dt>Alcance</dt><dd>Desktop · Renovación de cédula</dd></div>
+        <div><dt>Herramientas</dt><dd>Figma · FigJam · Maze</dd></div>
+      </dl>
+    </Section>
+
+    <Section id="investigacion" className="gc-tinted">
+      <Heading number="02" label="Investigación" description="Auditoría heurística, mapa de experiencia y tree testing de la arquitectura original.">
+        El problema empieza antes de la reserva.
+      </Heading>
+      <div className="gc-research-grid">
+        <div className="gc-card gc-navy gc-time"><strong>2 min<br/> 49 s</strong><p>Tiempo mediano de la primera tarea. Solo 4 de 8 llegaron al destino; todas volvieron atrás.</p></div>
+        <div className="gc-card gc-alphabet">
+          <h3>El listado alfabético no alcanzaba.</h3>
+          <div className="gc-alphabet-body"><div><strong>C · R · U</strong><p className="gc-semibold">4 de 8 probaron otras letras.</p></div><p>En un catálogo con miles de trámites, había que anticipar el nombre oficial: Documento Nacional de Identidad.</p></div>
+        </div>
+      </div>
+      <p className="gc-note">Tree testing sobre un árbol acotado, sin buscador. Prioricé una entrada directa al trámite y una navegación más clara.</p>
+    </Section>
+
+    <Section id="arquitectura">
+      <Heading number="03" label="Arquitectura y exploración">De la búsqueda a la acción.</Heading>
+      <p className="gc-lead">Una ruta principal por el buscador y una alternativa por el listado alfabético. El recorrido termina al acceder a la reserva.</p>
+      <ol className="gc-flow">
+        {["Buscar trámite", "Elegir renovación", "Seleccionar situación", "Consultar requisitos", "Acceder a reserva"].map((step,i)=><li key={step}><span>{i+1}</span><p>{step}</p></li>)}
+      </ol>
+      <div className="gc-pair">
+        <figure className="gc-card gc-explore"><Image name="wire" alt="Wireframe de selección de situación" /><figcaption><h3>Wireframe de exploración</h3><p>Probé distintas formas de agrupar los casos.</p></figcaption></figure>
+        <figure className="gc-card gc-explore gc-pale"><Image name="situation" alt="Diseño de alta fidelidad de la selección de situación" /><figcaption><h3>La situación de cada persona</h3><p>Requisitos específicos sin mezclar situaciones.</p></figcaption></figure>
+      </div>
+    </Section>
+
+    <Section id="interfaz">
+      <Heading number="04" label="Diseño de interfaz" description="Una identidad institucional reconocible, con una navegación más enfocada en cada tarea.">
+        Lo importante,<br className="gc-desktop-break"/> en el momento justo.
+      </Heading>
+      <div className="gc-interface">
+        <figure className="gc-mac-photo"><Image name="mac-2" alt="MacBook con la página de requisitos y acceso a reserva" /></figure>
+        <figure className="gc-card gc-navy gc-detail gc-search"><h3 className="gc-detail-label">01 / Buscar</h3><Image name="search" alt="Acercamiento al buscador del rediseño"/><figcaption>Una acción principal evidente.</figcaption></figure>
+        <figure className="gc-card gc-pale gc-detail gc-reserve"><h3 className="gc-detail-label">02 / Reservar</h3><Image name="reserve" alt="Acercamiento a la tarjeta Reservá tu audiencia" /></figure>
+        <figure className="gc-card gc-brand gc-ficha"><Image name="ficha" alt="Ficha de renovación del documento" /><figcaption><h3>Entendé cómo seguir.</h3><p>Pasos y requisitos antes de continuar.</p></figcaption></figure>
+        <figure className="gc-card gc-info"><h3>Información que evita malentendidos</h3><Image name="access" alt="Aviso de presencialidad en la página de requisitos" /><figcaption>Aclaraciones junto a la acción, en lenguaje directo.</figcaption></figure>
+      </div>
+    </Section>
+
+    <Section id="cambios">
+      <Heading number="05" label="Antes y después">Algunos cambios clave.</Heading>
+      <p className="gc-lead">Tres ejemplos de cómo el rediseño ayuda a orientarse antes de iniciar la reserva.</p>
+      <div className="gc-comparisons">
+        {comparisons.map((item,i)=><div className="gc-comparison" key={item.key}>
+          <h3><span>0{i+1}.</span> {item.title}</h3>
+          <div className="gc-compare-pair"><ComparisonImage type="before" item={item}/><ComparisonImage type="after" item={item}/></div>
+          <p>{item.detail}</p>
+        </div>)}
+      </div>
+      <p className="gc-note">Seleccioná una captura para ampliarla.</p>
+    </Section>
+
+    <Section id="sistema" className="gc-dark-section">
+      <Heading number="06" label="Design system y accesibilidad">Una interfaz, un lenguaje.</Heading>
+      <p className="gc-lead">Variables y componentes con estados consistentes, microcopy en voseo uruguayo y una auditoría de contraste, foco visible y activación por teclado.</p>
+      <div className="gc-palette" aria-label="Paleta azul del diseño">
+        {["#B6C1DA","#92A3C7","#6D84B4","#4965A2","#24468F","#1E3A77","#182F5F","#122348","#0C1730"].map(c=><div key={c}><span style={{background:c}}/><small>{c}</small></div>)}
+      </div>
+      <div className="gc-pair">
+        <figure className="gc-card gc-white"><h3>Estados de interacción</h3><Image name="button" alt="Botones en sus estados default, hover, focus y disabled"/><figcaption>Default · Hover · Focus · Disabled</figcaption></figure>
+        <figure className="gc-card gc-white"><h3>Feedback y UX Writing</h3><Image name="alert" alt="Variantes de alertas informativa, advertencia, error y éxito"/></figure>
+      </div>
+    </Section>
+
+    <Section id="validacion">
+      <Heading number="07" label="Validación con usuarios">El recorrido funcionó.</Heading>
+      <p className="gc-lead">Prueba no moderada en Maze, con siete participantes y tres tareas sobre el prototipo de escritorio.</p>
+      <div className="gc-validation">
+        <div className="gc-card gc-result"><strong>21/21</strong><h3>tareas completadas</h3><div className="gc-result-meta"><span>7 personas</span><span>0% abandono</span></div></div>
+        <figure className="gc-card gc-heatmap"><Image name="heat" alt="Heatmap de los resultados de búsqueda: clics concentrados en la tarjeta de renovación"/><figcaption><h3>Encontraron lo que buscaban.</h3><p>Las 7 personas llegaron a la ficha correcta. Los clics se concentraron en la tarjeta de renovación.</p></figcaption></figure>
+      </div>
+      <p className="gc-note">Las tres tareas terminaban al llegar a la información o al sistema de reservas. No se evaluaron el pago ni la reserva efectivos.</p>
+    </Section>
+
+    <Section id="conclusion" className="gc-conclusion">
+      <Heading number="08" label="Conclusión">Diseñar para que la tecnología no sea una barrera.</Heading>
+      <p className="gc-lead">Este proyecto me permitió pasar de observar un problema a tomar decisiones fundamentadas y probarlas con personas reales. Comprendí que un servicio público requiere claridad, confianza y respeto por distintos contextos de uso.</p>
+      <div className="gc-conclusion-bottom">
+        <a href={proto} target="_blank" rel="noopener noreferrer">Ver prototipo interactivo <ArrowUpRight size={20} aria-hidden="true"/></a>
+        <span>Luciana Scarpelli / 2026</span>
+      </div>
+    </Section>
+  </article>;
+}
+
 export function GubCaseStudy() {
   return <div className="min-h-screen bg-[#faf9f6] text-neutral-900">
     <nav className="fixed top-0 w-full z-50 bg-gradient-to-b from-[#faf9f6] via-[#faf9f6]/90 to-[#faf9f6]/0 md:bg-none md:bg-[#faf9f6]/85 md:backdrop-blur-xl md:border-b md:border-neutral-900/5">
@@ -102,17 +162,7 @@ export function GubCaseStudy() {
         </Link>
       </div>
     </nav>
-    <main className="pt-16 md:pt-20">
-      <article aria-label="Case study de gub.uy" className="w-full md:w-[92%] lg:w-[80%] md:max-w-[1200px] mx-auto">
-        <div className="hidden md:block">
-          <h1 className="sr-only">gub.uy — Renovar tu cédula, con menos vueltas</h1>
-          {panels.map(([id,height,alt], i) => <div key={id} className="relative"><img src={base + "case-" + id + ".webp"} alt={alt} width={1440} height={height} loading={i === 0 ? "eager" : "lazy"} decoding="async" className="block w-full h-auto" />
-            {id === "09" && <a href={proto} target="_blank" rel="noopener noreferrer" aria-label="Ver prototipo interactivo en Figma" className="absolute left-[5%] bottom-[2%] w-[40%] h-[11%] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white" style={{cursor:"pointer"}} />}
-          </div>)}
-        </div>
-        <MobileCase/>
-      </article>
-    </main>
+    <main className="pt-16 md:pt-20"><CaseContent/></main>
     <Footer/>
-  </div>
+  </div>;
 }
