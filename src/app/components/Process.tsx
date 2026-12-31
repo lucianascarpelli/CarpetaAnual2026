@@ -54,16 +54,13 @@ const mobilePaths = {
   circle: "M -27 -27 C -12 -42 12 -42 27 -27 C 42 -12 42 12 27 27 C 12 42 -12 42 -27 27 C -42 12 -42 -12 -27 -27 Z",
   rectangle: "M -47 -25 C -16 -25 16 -25 47 -25 C 47 -8 47 8 47 25 C 16 25 -16 25 -47 25 C -47 8 -47 -8 -47 -25 Z",
   square: "M -34 -34 C -11 -34 11 -34 34 -34 C 34 -11 34 11 34 34 C 11 34 -11 34 -34 34 C -34 11 -34 -11 -34 -34 Z",
-  blob: "M -18 -24 C -3 -38 21 -26 27 -11 C 37 6 19 31 1 29 C -17 28 -33 15 -31 -3 C -29 -15 -25 -21 -18 -24 Z",
 };
 const steps = [
-  [0,60,"circle"], [.10,60,"circle"], [.16,120,"blob"], [.24,180,"rectangle"],
-  [.34,180,"rectangle"], [.40,240,"blob"], [.48,300,"square"], [.58,300,"square"],
-  [.64,240,"blob"], [.72,180,"rectangle"], [.82,180,"rectangle"], [.88,120,"blob"],
-  [1,60,"circle"],
+  [0,60,"circle"], [.25,180,"rectangle"], [.5,300,"square"],
+  [.75,180,"rectangle"], [1,60,"circle"],
 ] as const;
 const keyTimes = steps.map(([time])=>time).join(";");
-const keySplines = steps.slice(1).map(()=>"0.42 0 0.3 1").join(";");
+const keySplines = steps.slice(1).map(()=>"0.35 0.05 0.65 0.95").join(";");
 const transformValues = steps.map(([,x])=>x+" 50").join(";");
 const pathValues = steps.map(([, ,shape])=>mobilePaths[shape]).join(";");
 
@@ -90,9 +87,9 @@ function MobileShapes() {
           <rect x="266" y="16" width="68" height="68"/>
         </g>
         <g transform="translate(60 50)">
-          {!reduced && <animateTransform attributeName="transform" type="translate" values={transformValues} keyTimes={keyTimes} keySplines={keySplines} calcMode="spline" dur="10s" repeatCount="indefinite"/>}
+          {!reduced && <animateTransform attributeName="transform" type="translate" values={transformValues} keyTimes={keyTimes} keySplines={keySplines} calcMode="spline" dur="6.4s" repeatCount="indefinite"/>}
           <path fill="#fb7185" d={mobilePaths.circle} style={{filter:"drop-shadow(0 0 8px rgba(251,113,133,.24))"}}>
-            {!reduced && <animate attributeName="d" values={pathValues} keyTimes={keyTimes} keySplines={keySplines} calcMode="spline" dur="10s" repeatCount="indefinite"/>}
+            {!reduced && <animate attributeName="d" values={pathValues} keyTimes={keyTimes} keySplines={keySplines} calcMode="spline" dur="6.4s" repeatCount="indefinite"/>}
           </path>
         </g>
       </svg>
