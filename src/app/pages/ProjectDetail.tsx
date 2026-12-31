@@ -65,9 +65,9 @@ useEffect(() => {
     <motion.div className="bg-[#faf9f6] min-h-screen text-neutral-900">
 
       {/* NAV */}
-      <nav className="fixed top-0 w-full z-50 bg-[#faf9f6]/85 backdrop-blur-xl border-b border-neutral-900/5">
-        <div className="max-w-7xl mx-auto px-6 h-20 flex items-center">
-          <Link to="/#projects" className="group inline-flex items-center gap-3 rounded-full border border-neutral-900/10 bg-white/70 px-4 py-2.5 text-sm font-medium text-neutral-800 transition-colors duration-200 hover:border-rose-400 hover:text-rose-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-rose-400">
+      <nav className="fixed top-0 w-full z-50 bg-gradient-to-b from-[#faf9f6] via-[#faf9f6]/90 to-[#faf9f6]/0 md:bg-none md:bg-[#faf9f6]/85 md:backdrop-blur-xl md:border-b md:border-neutral-900/5">
+        <div className="max-w-7xl mx-auto px-6 h-16 md:h-20 flex items-center">
+          <Link to="/#projects" className="group inline-flex items-center gap-3 rounded-full border border-neutral-900/10 bg-white/90 md:bg-white/70 px-4 py-2.5 text-sm font-medium text-neutral-800 transition-colors duration-200 hover:border-rose-400 hover:text-rose-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-rose-400">
             <ArrowLeft size={18} className="transition-transform duration-200 group-hover:-translate-x-1" />
             Volver a proyectos
           </Link>

@@ -95,15 +95,15 @@ function MobileCase() {
 }
 export function GubCaseStudy() {
   return <div className="min-h-screen bg-[#faf9f6] text-neutral-900">
-    <nav className="fixed top-0 w-full z-50 bg-[#faf9f6]/85 backdrop-blur-xl border-b border-neutral-900/5">
-      <div className="max-w-7xl mx-auto px-6 h-20 flex items-center">
-        <Link to="/#projects" className="group inline-flex items-center gap-3 rounded-full border border-neutral-900/10 bg-white/70 px-4 py-2.5 text-sm font-medium text-neutral-800 transition-colors hover:border-rose-400 hover:text-rose-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-rose-400">
+    <nav className="fixed top-0 w-full z-50 bg-gradient-to-b from-[#faf9f6] via-[#faf9f6]/90 to-[#faf9f6]/0 md:bg-none md:bg-[#faf9f6]/85 md:backdrop-blur-xl md:border-b md:border-neutral-900/5">
+      <div className="max-w-7xl mx-auto px-6 h-16 md:h-20 flex items-center">
+        <Link to="/#projects" className="group inline-flex items-center gap-3 rounded-full border border-neutral-900/10 bg-white/90 md:bg-white/70 px-4 py-2.5 text-sm font-medium text-neutral-800 transition-colors hover:border-rose-400 hover:text-rose-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-rose-400">
           <ArrowLeft size={18} className="transition-transform group-hover:-translate-x-1" /> Volver a proyectos
         </Link>
       </div>
     </nav>
-    <main className="pt-20">
-      <article aria-label="Case study de gub.uy" className="max-w-[1440px] mx-auto">
+    <main className="pt-16 md:pt-20">
+      <article aria-label="Case study de gub.uy" className="w-full md:w-[92%] lg:w-[80%] md:max-w-[1200px] mx-auto">
         <div className="hidden md:block">
           <h1 className="sr-only">gub.uy — Renovar tu cédula, con menos vueltas</h1>
           {panels.map(([id,height,alt], i) => <div key={id} className="relative"><img src={base + "case-" + id + ".webp"} alt={alt} width={1440} height={height} loading={i === 0 ? "eager" : "lazy"} decoding="async" className="block w-full h-auto" />
