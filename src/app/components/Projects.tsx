@@ -39,6 +39,7 @@ export function Projects() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, margin: "-50px" }}
                   transition={{ duration: 0.5, delay: index * 0.1 }}
+                  style={{ aspectRatio: index % 2 === 0 ? "41 / 42" : "41 / 30" }}
                   className="relative overflow-hidden rounded-xl cursor-pointer bg-neutral-100"
                 >
                   <div className="absolute inset-0 bg-neutral-900/50 opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-300 z-10 flex flex-col justify-end p-6 backdrop-blur-[1px]">
@@ -63,7 +64,7 @@ export function Projects() {
                     src={project.imgcover}
                     alt={project.title}
                     loading="lazy"
-                    className={`w-full ${index % 2 === 0 ? "h-[420px]" : "h-[300px]"} object-cover transform group-hover:scale-105 transition-transform duration-700 ease-out`}
+                    className="absolute inset-0 h-full w-full object-cover transform group-hover:scale-105 transition-transform duration-700 ease-out"
                   />
                 </motion.div>
                 <div className="pt-3 pb-2 flex justify-between items-start gap-3">
