@@ -7,13 +7,16 @@ import { About } from "../components/About";
 import { motion, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
 import { useRef, type ReactNode } from "react";
 
-/** A short, scroll-linked rise with native scrolling, without pinning or stacking content. */
+/** The incoming panel rises slightly over the previous edge, then settles in normal document flow. */
 function RisingSection({ children }: { children: ReactNode }) {
   const section = useRef<HTMLDivElement>(null);
   const reduceMotion = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: section, offset: ["start end", "start center"] });
-  const y = useTransform(scrollYProgress, [0, 1], ["8vh", "0vh"]);
-  return <div ref={section} className="relative">
+  const y = useTransform(scrollYProgress, (progress) => {
+    const distance = typeof window !== "undefined" && window.innerWidth < 768 ? 28 : 64;
+    return -distance * (1 - progress);
+  });
+  return <div ref={section} className="relative z-[1]">
     <motion.div style={{ y: reduceMotion ? 0 : y }}>
       {children}
     </motion.div>
