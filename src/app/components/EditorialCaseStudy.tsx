@@ -1,7 +1,6 @@
 import { Link } from "react-router-dom";
-import { ArrowLeft, ArrowUpRight, Maximize2, X } from "lucide-react";
+import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
-import { useEffect, useRef, useState } from "react";
 import type { CSSProperties, ReactNode } from "react";
 import type { Project } from "../data/projects";
 import { Footer } from "./Footer";
@@ -14,6 +13,7 @@ type SectionData = {
   copy: string;
   media?: Media[];
   steps?: string[];
+  phases?: {title:string; copy:string}[];
   swatches?: string[];
   layout?: "pair" | "feature" | "stack" | "split" | "portrait";
   tone?: "pale" | "dark";
@@ -81,7 +81,7 @@ const stories: Record<string, Story> = {
       {
         label: "Sistema de comunicación",
         title: "Distintos formatos, una misma voz.",
-        copy: "La identidad desarrollada por Natalia Méndez parte del sol como símbolo de Uruguay y del encuentro entre culturas. Extendimos este lenguaje a publicaciones, historias y recursos institucionales, con plantillas reutilizables para sostener la comunicación.",
+        copy: "A partir del sol como símbolo de Uruguay y del encuentro entre culturas, llevamos el lenguaje visual a publicaciones, historias y recursos institucionales, con plantillas reutilizables para sostener la comunicación.",
         swatches: ["#041B54", "#85BCF9", "#FF6647", "#F9C006", "#FFF6F3", "#191919"],
         media: [media(fusl+"IMAGEN_3.jpg", "Mockup de plantillas de Instagram de Uruguay Sin Límites", "Plantillas reutilizables para redes")],
       },
@@ -113,11 +113,23 @@ const stories: Record<string, Story> = {
     title: ["¿Quién para?", "Encontrar con quién compartir un plan."],
     contextTitle: "Encontrar compañía también es parte del plan.",
     context: "Descubrir eventos es solo una parte del problema: a veces lo difícil es encontrar a alguien con quien ir. La propuesta explora una forma de conectar personas a partir de sus intereses y del entretenimiento local.",
-    approach: "El proyecto combina investigación de usuarios, exploración visual y diseño de una aplicación social. El resultado es un prototipo de alta fidelidad en Figma, con validaciones a través de Maze.",
+    approach: "Desarrollé el proceso UX/UI de punta a punta: investigué la necesidad, definí la propuesta y los recorridos, diseñé el sistema visual, construí el prototipo interactivo en Figma y lo evalué con Maze para iterar sus decisiones de diseño.",
     role: "Investigación · UX/UI · Identidad visual · Prototipado",
     heroAlt: "Presentación visual del proyecto ¿Quién Para?",
     credit: "Luciana Scarpelli · Proyecto académico · 2024",
     sections: [
+      {
+        label: "Proceso UX/UI",
+        title: "De la necesidad a una experiencia que se puede probar.",
+        copy: "Más que resolver pantallas aisladas, el desafío fue construir y revisar un recorrido completo. La propuesta pasó por investigación, definición de flujos, diseño de interfaz y prototipado, con pruebas e iteraciones como parte del proceso.",
+        tone: "pale",
+        phases: [
+          {title:"Investigar",copy:"Explorar la necesidad de encontrar compañía para asistir a eventos."},
+          {title:"Definir",copy:"Organizar las acciones y recorridos principales de la aplicación."},
+          {title:"Prototipar",copy:"Diseñar la interfaz y conectar las pantallas en Figma."},
+          {title:"Probar e iterar",copy:"Validar los recorridos en Maze y revisar las decisiones de diseño."}
+        ],
+      },
       {
         label: "Concepto y lenguaje visual",
         title: "Que el primer paso sea más fácil.",
@@ -134,14 +146,14 @@ const stories: Record<string, Story> = {
         layout: "stack",
       },
       {
-        label: "Prototipo interactivo",
-        title: "Una propuesta para explorar y validar.",
-        copy: "El trabajo llegó a un prototipo de alta fidelidad trabajado en Figma y evaluado con Maze. Lo presento como una propuesta académica de producto, no como una aplicación lanzada.",
+        label: "Prototipado, testing e iteración",
+        title: "Probar el recorrido, no solo las pantallas.",
+        copy: "Con el prototipo navegable de alta fidelidad en Figma pude evaluar la experiencia en Maze, revisar cómo se entendían las acciones y volver sobre las decisiones de interfaz. El proceso de prueba e iteración fue tan importante como el resultado visual del proyecto.",
         media: [media(qp+"Quienpara3.webp", "Mockup de la lista de descubrimiento de eventos", "Pantalla de descubrimiento")],
       },
     ],
     takeaway: "Diseño digital para conexiones reales.",
-    closing: "Una exploración académica de cómo las interfaces pueden acompañar la interacción social, desde una idea inicial hasta un prototipo que se puede recorrer y evaluar.",
+    closing: "Este proyecto me permitió recorrer el proceso completo de diseño de producto, desde una necesidad de las personas hasta un prototipo interactivo iterado y evaluado. El resultado es una propuesta académica, no una aplicación lanzada.",
   },
   "camino-de-la-cosecha": {
     theme: { accent: "#3e6b45", dark: "#244f38", pale: "#eaf2e3" },
@@ -167,7 +179,7 @@ const stories: Record<string, Story> = {
         label: "Identidad visual",
         title: "El universo gráfico del recorrido.",
         copy: "El logo y los colores fueron parte del proyecto original. Para esta presentación desarrollé además una propuesta gráfica que amplía ese lenguaje visual, sin confundirla con las piezas realizadas durante la producción.",
-        swatches:["#528B59","#B42817","#3B4BA6"],
+        swatches:["#4C8C5A","#F2B233","#2F4CAB","#C0392B","#F5EFE2"],
         media: [media(camino+"camino2.webp", "Exploración gráfica de logo, paleta e iconografía", "Exploración gráfica para el portfolio"), media(camino+"camino4.webp", "Instrucciones ilustradas del juego", "Instrucciones de juego")],
         layout: "pair",
       },
@@ -185,17 +197,17 @@ const stories: Record<string, Story> = {
     theme: { accent: "#001eb4", dark: "#00167e", pale: "#e4f4ff" },
     discipline: "Motion graphics · Diseño digital · Campañas",
     title: ["Tigo Uruguay.", "Una marca, múltiples formatos."],
-    contextTitle: "Una selección de trabajo profesional.",
-    context: "Una selección de trabajos realizados como diseñadora multimedia en Publicis para Tigo Uruguay. Las piezas acompañan campañas y comunicaciones digitales e institucionales dentro de un sistema de marca establecido.",
-    approach: "Mi trabajo combina composición, edición y animación para adaptar mensajes a distintos formatos y contextos, desde contenidos para redes hasta gráfica de vía pública.",
-    role: "Diseño multimedia · Motion graphics · Adaptaciones",
+    contextTitle: "El diseño cotidiano de una marca.",
+    context: "Soy la diseñadora multimedia principal de Tigo Uruguay dentro de Publicis. Mi trabajo abarca el diseño de las comunicaciones de la marca, desde campañas comerciales y piezas digitales hasta contenidos institucionales y vía pública.",
+    approach: "Trabajo en el desarrollo visual de las piezas de principio a fin, combinando diseño gráfico, composición, tipografía, edición y motion graphics dentro del sistema de marca de Tigo.",
+    role: "Diseñadora multimedia",
     heroAlt: "Selección visual de trabajos de Tigo Uruguay",
     credit: "Luciana Scarpelli · Publicis · Tigo Uruguay · 2026",
     sections: [
       {
         label: "Contenido digital",
         title: "Diseñar para captar la atención.",
-        copy: "En redes, las decisiones de ritmo, composición y tipografía ayudan a que el mensaje se entienda rápido. Esta selección reúne piezas animadas desarrolladas dentro de las campañas de la marca.",
+        copy: "En redes, las decisiones de ritmo, composición y tipografía ayudan a que el mensaje se entienda rápido. Esta selección reúne algunas de las piezas que diseñé y animé para las comunicaciones de la marca.",
         media: [media(tigo+"reels.mp4", "Selección de reels para Tigo Uruguay", "Selección de reels")],
       },
       {
@@ -214,21 +226,21 @@ const stories: Record<string, Story> = {
       },
     ],
     takeaway: "Coherencia visual en cada punto de contacto.",
-    closing: "Trabajar con un sistema de marca consolidado supone adaptar ideas a muchos formatos sin perder de vista el mensaje. Esta selección refleja mi aporte de diseño y motion dentro de un equipo creativo.",
+    closing: "Ser la diseñadora multimedia principal de una marca implica sostener un lenguaje visual coherente en el trabajo cotidiano, resolver necesidades muy distintas y cuidar tanto el diseño de cada pieza como su integración en el conjunto.",
   },
   "decia-hnos": {
     theme: { accent: "#315e55", dark: "#204b43", pale: "#e6efea" },
-    discipline: "UI design · Diseño web · Front-end",
+    discipline: "Desarrollo web · Front-end · Responsive",
     title: ["Decia Hnos.", "Una nueva forma de explorar propiedades."],
     contextTitle: "Presentar propiedades con claridad.",
-    context: "El sitio de una inmobiliaria tiene que ayudar a orientarse entre propiedades y presentar la información de forma clara. El desafío fue diseñar una interfaz y llevarla a código, con una estética alineada a la marca.",
-    approach: "Diseñé la interfaz completa en Figma y desarrollé el front-end con HTML, CSS y JavaScript, organizando la búsqueda, la información y la navegación para distintos tamaños de pantalla.",
-    role: "Diseño de interfaz · Desarrollo front-end",
+    context: "El sitio de una inmobiliaria tiene que ayudar a orientarse entre propiedades y presentar la información de forma clara. El desafío fue implementar una experiencia web que funcione en distintos dispositivos y respete el lenguaje visual de la marca.",
+    approach: "Desarrollé el front-end del sitio con HTML, CSS y JavaScript, implementando sus interfaces, navegación, listado de propiedades y adaptación a distintos tamaños de pantalla.",
+    role: "Desarrollo front-end",
     heroAlt: "Presentación del diseño web para Decia Hnos",
     credit: "Luciana Scarpelli · Decia Hnos Inmobiliaria · 2026",
     sections: [
       {
-        label: "Diseño de interfaz",
+        label: "Listado y fichas de propiedades",
         title: "Las propiedades como protagonistas.",
         copy: "La dirección visual privilegia las imágenes, mientras que los filtros por zona, tipo, precio y ambientes permiten orientar la búsqueda. Las fichas organizan fotografías, características y ubicación de cada propiedad.",
         media: [media(decia+"decia5.webp", "Composición desktop con listado, galería y ficha de propiedad", "Búsqueda y detalle / desktop")],
@@ -240,17 +252,17 @@ const stories: Record<string, Story> = {
         media: [media(decia+"decia2.webp", "Carrusel de propiedades y formulario para contactar a la inmobiliaria", "Destacados y formulario de contacto")],
       },
       {
-        label: "De Figma al navegador",
+        label: "Implementación responsive",
         title: "Una interfaz diseñada para funcionar.",
-        copy: "El trabajo no terminó en los mockups: implementé el front-end y su adaptación responsive en HTML, CSS y JavaScript. La estructura visual permite mostrar las propiedades y navegar entre contenidos de forma consistente.",
+        copy: "Implementé el front-end y su adaptación responsive en HTML, CSS y JavaScript, trasladando los componentes visuales al navegador y cuidando que la experiencia sea consistente en desktop y mobile.",
         tone: "pale",
         media: [media(decia+"decia4.webp", "Listados y detalle de propiedades en mobile", "Listado y ficha / mobile"), media(decia+"decia6.webp", "Vista móvil de datos y mapa de una propiedad", "Detalle y ubicación")],
         layout: "pair",
         link: { href: "https://decia.uy/", text: "Visitar el sitio web" },
       },
     ],
-    takeaway: "Del criterio visual a la implementación.",
-    closing: "Una experiencia que conecta diseño y desarrollo: pensar una interfaz, definir cómo se organiza su contenido y convertirla en un sitio web funcional.",
+    takeaway: "Del diseño al navegador.",
+    closing: "Un proyecto de desarrollo front-end que lleva una interfaz visual a un sitio funcional, con una navegación clara, una estructura adaptable y componentes que respetan el diseño original.",
     link: { href: "https://decia.uy/", text: "Ver el sitio publicado" },
   },
 };
@@ -271,38 +283,18 @@ function Heading({ number, label, title, copy }: { number: number; label: string
   </div>;
 }
 
-function MediaFigure({ item, onOpen }: { item: Media; onOpen: (item:Media)=>void }) {
+function MediaFigure({ item }: { item: Media }) {
   const video = /\.(mp4|mov|webm)$/i.test(item.src);
   return <figure className={"ec-media" + (item.square ? " ec-square" : "")}>
     {video ? <video src={item.src + "#t=0.001"} controls playsInline preload="metadata" aria-label={item.alt} /> :
-      <button type="button" className="ec-image-button" aria-label={"Ampliar " + item.alt} aria-haspopup="dialog" onClick={()=>onOpen(item)}>
-        <img src={item.src} alt={item.alt} loading="lazy" decoding="async" />
-        <span className="ec-zoom" aria-hidden="true"><Maximize2 size={17}/></span>
-      </button>}
+      <img src={item.src} alt={item.alt} loading="lazy" decoding="async" />}
     {item.caption && <figcaption>{item.caption}</figcaption>}
   </figure>;
-}
-
-function ImageDialog({ item, onClose }: { item:Media|null; onClose:()=>void }) {
-  const ref = useRef<HTMLDialogElement>(null);
-  useEffect(()=>{
-    const d=ref.current;
-    if (d && item && !d.open) d.showModal();
-    if (d && !item && d.open) d.close();
-  },[item]);
-  return <dialog ref={ref} className="ec-dialog" aria-label={item?.alt ?? "Imagen ampliada"} onClose={onClose}
-      onClick={e=>{if(e.target===e.currentTarget)ref.current?.close()}}>
-    {item && <div className="ec-dialog-inner">
-      <div className="ec-dialog-top"><p>{item.caption || item.alt}</p><button type="button" aria-label="Cerrar imagen" onClick={()=>ref.current?.close()}><X size={22}/></button></div>
-      <img src={item.src} alt={item.alt}/>
-    </div>}
-  </dialog>;
 }
 
 export function EditorialCaseStudy({ project }: { project: Project }) {
   const story = stories[project.id];
   const reduced = useReducedMotion();
-  const [image,setImage] = useState<Media|null>(null);
   const theme = { "--ec-accent":story.theme.accent, "--ec-dark":story.theme.dark, "--ec-pale":story.theme.pale, "--ec-ink":story.theme.ink || "#19201f" } as CSSProperties;
   return <div className="min-h-screen bg-[#faf9f6] text-neutral-900" style={theme}>
     <nav className="fixed top-0 w-full z-50 bg-gradient-to-b from-[#faf9f6] via-[#faf9f6]/90 to-[#faf9f6]/0 md:bg-none md:bg-[#faf9f6]/85 md:backdrop-blur-xl md:border-b md:border-neutral-900/5">
@@ -330,9 +322,10 @@ export function EditorialCaseStudy({ project }: { project: Project }) {
         {story.sections.map((section,index)=><Reveal key={section.label} id={"seccion-"+(index+2)}
           className={section.tone ? "ec-panel ec-" + section.tone : ""}>
           <Heading number={index+2} label={section.label} title={section.title} copy={section.copy}/>
+          {section.phases && <ol className="ec-phases">{section.phases.map((phase,i)=><li key={phase.title}><span>{String(i+1).padStart(2,"0")}</span><h3>{phase.title}</h3><p>{phase.copy}</p></li>)}</ol>}
           {section.steps && <ol className="ec-steps">{section.steps.map((step,i)=><li key={step}><span>{String(i+1).padStart(2,"0")}</span><p>{step}</p></li>)}</ol>}
           {section.swatches && <div className="ec-swatches" aria-label="Paleta cromática del proyecto">{section.swatches.map(color=><div key={color}><span style={{backgroundColor:color}}/><small>{color}</small></div>)}</div>}
-          {section.media?.length ? <div className={"ec-gallery ec-"+(section.layout || (section.media.length===2?"pair":"stack"))}>{section.media.map(item=><MediaFigure key={item.src} item={item} onOpen={setImage}/>)}</div> : null}
+          {section.media?.length ? <div className={"ec-gallery ec-"+(section.layout || (section.media.length===2?"pair":"stack"))}>{section.media.map(item=><MediaFigure key={item.src} item={item}/>)}</div> : null}
           {section.link && <a className="ec-inline-link" href={section.link.href} target="_blank" rel="noopener noreferrer">{section.link.text} <ArrowUpRight size={18} aria-hidden="true"/></a>}
         </Reveal>)}
         <Reveal id="cierre" className="ec-close">
@@ -344,7 +337,6 @@ export function EditorialCaseStudy({ project }: { project: Project }) {
             <span>{story.credit}</span>
           </div>
         </Reveal>
-        <ImageDialog item={image} onClose={()=>setImage(null)}/>
       </article>
     </main>
     <Footer/>
