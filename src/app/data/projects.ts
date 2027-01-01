@@ -189,7 +189,7 @@ export const projects: Project[] = [
     ],
 
     process:
-      "Como diseñadora multimedia principal de Tigo Uruguay en Publicis, desarrollo las piezas gráficas y animadas de la marca para diferentes campañas, contenidos digitales y vía pública, combinando composición, tipografía, edición y motion graphics.",
+      "Como diseñadora multimedia de Tigo Uruguay en Publicis, acompañé su llegada al país y sus campañas de lanzamiento durante el primer año, trabajando en contenidos digitales, animaciones, materiales gráficos y vía pública.",
 
     year: "2026",
 
@@ -199,7 +199,7 @@ export const projects: Project[] = [
       "Reels, animaciones, piezas digitales, campañas y gráfica de vía pública",
 
     description:
-      "Selección de trabajos profesionales realizados para Tigo Uruguay como parte del equipo de Publicis. El proyecto reúne piezas de comunicación comercial e institucional, contenidos para redes y aplicaciones gráficas de campañas, con un enfoque en la claridad del mensaje y la coherencia visual de la marca.",
+      "Selección de trabajos profesionales realizados para Tigo Uruguay como diseñadora multimedia en Publicis, durante la llegada de la marca al país y su primer año de comunicaciones y campañas.",
 
     gallery: [
       "/img/tigo/reels.mp4",
