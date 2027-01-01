@@ -15,7 +15,7 @@ type SectionData = {
   steps?: string[];
   phases?: {title:string; copy:string}[];
   swatches?: string[];
-  layout?: "pair" | "feature" | "stack" | "split" | "portrait";
+  layout?: "pair" | "feature" | "stack" | "split" | "portrait" | "campaign";
   tone?: "pale" | "dark";
   link?: { href: string; text: string };
 };
@@ -224,6 +224,15 @@ const stories: Record<string, Story> = {
         copy: "Diseño y adaptación de piezas para vía pública, pantallas digitales y materiales de comunicación en tiendas, considerando la escala, la legibilidad y el contexto de cada soporte.",
         media: [media(tigo+"via-publica.webp", "Aplicaciones gráficas de Tigo Uruguay en vía pública", "Gráfica de vía pública")],
       },
+      {
+        label: "Campañas destacadas / 01",
+        title: "Lanzamiento de Tigo en Uruguay.",
+        copy: "Abril de 2026. Una selección de la comunicación que acompañó el desembarco de la marca en el país, con presencia en medios digitales, tiendas y vía pública. Registro de la campaña publicado en el perfil oficial de Tigo Uruguay.",
+        tone: "pale",
+        layout: "campaign",
+        media: [media(tigo+"lanzamiento-reel.webp", "Fotograma del reel de lanzamiento con gráfica de vía pública de Tigo Uruguay", "Registro del reel publicado · 25 de abril de 2026")],
+        link: { href: "https://www.instagram.com/tigo_uruguay/reel/DXj4pp9joXp/", text: "Ver reel publicado en Instagram" },
+      },
     ],
     takeaway: "Coherencia visual en cada punto de contacto.",
     closing: "Una experiencia de diseño multimedia a gran escala, que combinó el trabajo creativo y la producción gráfica y audiovisual con la necesidad de resolver múltiples formatos y mantener una identidad reconocible en todos los canales.",
@@ -320,7 +329,7 @@ export function EditorialCaseStudy({ project }: { project: Project }) {
           </dl>
         </Reveal>
         {story.sections.map((section,index)=><Reveal key={section.label} id={"seccion-"+(index+2)}
-          className={section.tone ? "ec-panel ec-" + section.tone : ""}>
+          className={(section.tone ? "ec-panel ec-" + section.tone : "") + (section.layout==="campaign" ? " ec-campaign-panel" : "")}>
           <Heading number={index+2} label={section.label} title={section.title} copy={section.copy}/>
           {section.phases && <ol className="ec-phases">{section.phases.map((phase,i)=><li key={phase.title}><span>{String(i+1).padStart(2,"0")}</span><h3>{phase.title}</h3><p>{phase.copy}</p></li>)}</ol>}
           {section.steps && <ol className="ec-steps">{section.steps.map((step,i)=><li key={step}><span>{String(i+1).padStart(2,"0")}</span><p>{step}</p></li>)}</ol>}

@@ -78,3 +78,16 @@
 .ec-phases h3 { font-size:clamp(17px,1.7vw,23px); letter-spacing:-.025em; margin:8px 0; }
 .ec-phases p { font-size:14px; line-height:1.5; }
 @media(max-width:767px){ .ec-phases {grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 16px;} }
+
+/* Featured campaigns live inside the overall case, with source media at right. */
+.ec-campaign-panel { display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,.85fr); align-items:center; column-gap:clamp(24px,5vw,70px); }
+.ec-campaign-panel .ec-heading { grid-column:1; grid-row:1; display:block; align-self:end; margin-bottom:0; }
+.ec-campaign-panel .ec-heading-copy { margin-top:18px; }
+.ec-campaign-panel .ec-gallery { grid-column:2; grid-row:1/span 2; width:100%; max-width:300px; justify-self:center; }
+.ec-campaign-panel .ec-inline-link { grid-column:1; grid-row:2; align-self:start; justify-self:start; }
+@media(max-width:767px) {
+  .ec-campaign-panel { display:flex; flex-direction:column; align-items:stretch; gap:22px; }
+  .ec-campaign-panel .ec-heading { align-self:stretch; }
+  .ec-campaign-panel .ec-gallery { align-self:center; }
+  .ec-campaign-panel .ec-inline-link { margin-top:0; }
+}
