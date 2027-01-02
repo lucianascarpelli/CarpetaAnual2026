@@ -152,4 +152,4 @@
 /* Inline educational previews are visual loops, without a player chrome. */
 .ec-media .ec-loop-preview { pointer-events:none; }
 .ec-loop-preview::-webkit-media-controls { display:none !important; }
-.ec-quien-para .ec-compact-duo .ec-media img { aspect-ratio:10/9; }
+.ec-quien-para .ec-compact-duo .ec-media img { aspect-ratio:10/9; background:var(--ec-pale); }

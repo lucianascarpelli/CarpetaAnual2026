@@ -113,7 +113,7 @@ const stories: Record<string, Story> = {
     link: { href: "https://uruguaysinlimites.org/", text: "Explorar el sitio web" },
   },
   "quien-para": {
-    theme: { accent: "#951349", dark: "#2B1C10", pale: "#f4f0da" },
+    theme: { accent: "#951349", dark: "#2B1C10", pale: "#e7dfd4" },
     discipline: "UX/UI · Research · Sistema visual",
     title: ["¿Quién para?", "De la investigación al prototipo."],
     contextTitle: "Encontrar compañía también es parte del plan.",
@@ -141,7 +141,7 @@ const stories: Record<string, Story> = {
         title: "Un lenguaje visual para toda la app.",
         copy: "La identidad combina cinco colores base, escalas tonales y tipografía Poppins. Definí componentes reutilizables con variantes y estados para botones, inputs, tarjetas, navegación y perfiles.",
         layout: "pair",
-        swatches: ["#951349", "#EABF7B", "#F4F0DA", "#2B1C10", "#DB9191"],
+        swatches: ["#951349", "#EABF7B", "#E7DFD4", "#2B1C10", "#DB9191"],
         media: [
           media(qp+"editorial/components-controls.webp", "Botones, campos, categorías y navegación del sistema visual refinado"),
           media(qp+"editorial/components-patterns.webp", "Tarjeta de evento, preferencias, perfil de acompañante y mensajes"),
