@@ -18,7 +18,7 @@ type SectionData = {
   steps?: string[];
   phases?: {title:string; copy:string}[];
   swatches?: string[];
-  layout?: "pair" | "feature" | "stack" | "split" | "portrait" | "campaign" | "web-showcase" | "social-trio" | "compact-duo" | "compact-side";
+  layout?: "pair" | "feature" | "stack" | "split" | "portrait" | "campaign" | "web-showcase" | "social-trio" | "compact-duo" | "compact-side" | "system-trio";
   tone?: "pale" | "dark";
   link?: { href: string; text: string };
 };
@@ -136,17 +136,20 @@ const stories: Record<string, Story> = {
         ],
       },
       {
-        label: "Concepto y lenguaje visual",
-        title: "Que el primer paso sea más fácil.",
-        copy: "La identidad propone una experiencia cercana y dinámica. El lenguaje visual busca acompañar la intención del producto: pasar del interés por un evento al encuentro con otras personas.",
-        layout: "compact-side",
-        media: [{ ...media(qp+"Quienpara2.webp", "Paleta e iconografía de ¿Quién Para?", "Sistema visual / paleta e iconografía"), paletteLabels: [
-          { hex:"#961348", x:27, y:17, light:true },
-          { hex:"#EBBF7C", x:73, y:17 },
-          { hex:"#F1EFDB", x:19.5, y:40 },
-          { hex:"#DB9291", x:50.5, y:40 },
-          { hex:"#2B1C11", x:81, y:40, light:true },
-        ] }],
+        label: "Sistema de diseño",
+        title: "Un lenguaje visual para toda la app.",
+        copy: "La identidad combina cinco colores base, escalas tonales y tipografía Poppins. Definí componentes reutilizables con variantes y estados para botones, inputs, tarjetas, navegación y perfiles.",
+        layout: "system-trio",
+        media: [{ ...media(qp+"Quienpara2.webp", "Paleta e iconografía de ¿Quién Para?", "Paleta base e iconografía"), paletteLabels: [
+          { hex:"#951349", x:27, y:17, light:true },
+          { hex:"#EABF7B", x:73, y:17 },
+          { hex:"#F4F0DA", x:19.5, y:40 },
+          { hex:"#DB9191", x:50.5, y:40 },
+          { hex:"#2B1C10", x:81, y:40, light:true },
+        ] },
+          media(qp+"editorial/components-controls.webp", "Muestras originales de botones, variantes e inputs del archivo de Figma", "Controles y estados"),
+          media(qp+"editorial/components-elements.webp", "Componentes originales: tarjetas de eventos, navegación, calendario y perfiles", "Componentes de la interfaz"),
+        ],
       },
       {
         label: "Experiencia digital",
@@ -160,9 +163,9 @@ const stories: Record<string, Story> = {
       {
         label: "Prototipado, testing e iteración",
         title: "Probar el recorrido, no solo las pantallas.",
-        copy: "Con el prototipo navegable de alta fidelidad en Figma pude evaluar la experiencia en Maze, revisar cómo se entendían las acciones y volver sobre las decisiones de interfaz. El proceso de prueba e iteración fue tan importante como el resultado visual del proyecto.",
+        copy: "El prototipo de alta fidelidad conectó las preferencias, los filtros, el detalle de eventos y la búsqueda de compañía con cambios de estado, transiciones y overlays. Las pruebas en Maze permitieron revisar los recorridos y refinar las decisiones de interfaz.",
         layout: "compact-side",
-        media: [media(qp+"Quienpara3.webp", "Mockup de la lista de descubrimiento de eventos", "Pantalla de descubrimiento")],
+        media: [{ ...media(qp+"editorial/quien-para-recorrido.mp4", "Demostración visual del prototipo de ¿Quién Para? desde preferencias hasta eventos y chat", "Recorrido visual del prototipo a partir de las pantallas originales de Figma"), poster: qp+"editorial/demo-poster.webp" }],
       },
     ],
     takeaway: "Diseño digital para conexiones reales.",

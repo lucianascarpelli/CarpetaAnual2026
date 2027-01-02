@@ -132,3 +132,15 @@
   .ec-education-intro { grid-template-columns:1fr; gap:10px; margin-bottom:20px; }
   .ec-education-intro > .ec-media { max-width:450px; }
 }
+
+/* The original design-system evidence forms one compact, grouped display. */
+.ec-system-trio { display:grid; grid-template-columns:minmax(0,.92fr) minmax(0,.92fr) minmax(0,1.25fr); gap:var(--ec-gap); align-items:center; }
+.ec-system-trio .ec-media:first-child { max-width:340px; width:100%; justify-self:center; }
+.ec-system-trio .ec-media:nth-child(n+2) img { background:#fff; padding:6px; }
+.ec-quien-para .ec-compact-side-panel .ec-gallery { max-width:320px; }
+@media(max-width:767px) {
+  .ec-system-trio { grid-template-columns:1fr; gap:18px; }
+  .ec-system-trio .ec-media:first-child { max-width:285px; }
+  .ec-system-trio .ec-media:nth-child(n+2) { max-width:420px; width:100%; justify-self:center; }
+  .ec-quien-para .ec-compact-side-panel .ec-gallery { max-width:265px; }
+}
