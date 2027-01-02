@@ -153,3 +153,14 @@
 .ec-media .ec-loop-preview { pointer-events:none; }
 .ec-loop-preview::-webkit-media-controls { display:none !important; }
 .ec-quien-para .ec-compact-duo .ec-media img { aspect-ratio:10/9; background:var(--ec-pale); }
+
+/* ¿Quién Para? uses the app's white and neutral beige surfaces, with burgundy for emphasis. */
+.ec-page-quien-para { background:#fff; }
+.ec-page-quien-para > nav { background:linear-gradient(to bottom,#fff,#ffffffe6 52%,#fff0); }
+.ec-page-quien-para > nav a:hover { color:var(--ec-accent); border-color:var(--ec-accent); }
+.ec-page-quien-para > nav a:focus-visible { outline-color:var(--ec-accent); }
+@media(min-width:768px) { .ec-page-quien-para > nav { background:#ffffffd9; } }
+.ec-quien-para p,.ec-quien-para .ec-media figcaption,.ec-quien-para .ec-swatches small { color:#514841; }
+.ec-quien-para .ec-close p { color:#fff; }
+.ec-quien-para .ec-close .ec-eyebrow { color:#fff!important; }
+.ec-quien-para .ec-close-bottom span { color:#fff; }

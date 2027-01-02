@@ -113,7 +113,7 @@ const stories: Record<string, Story> = {
     link: { href: "https://uruguaysinlimites.org/", text: "Explorar el sitio web" },
   },
   "quien-para": {
-    theme: { accent: "#951349", dark: "#2B1C10", pale: "#e7dfd4" },
+    theme: { accent: "#951349", dark: "#951349", pale: "#E7DFD4", ink: "#2B1C10" },
     discipline: "UX/UI · Research · Sistema visual",
     title: ["¿Quién para?", "De la investigación al prototipo."],
     contextTitle: "Encontrar compañía también es parte del plan.",
@@ -411,7 +411,7 @@ export function EditorialCaseStudy({ project }: { project: Project }) {
   const story = stories[project.id];
   const reduced = useReducedMotion();
   const theme = { "--ec-accent":story.theme.accent, "--ec-dark":story.theme.dark, "--ec-pale":story.theme.pale, "--ec-ink":story.theme.ink || "#19201f" } as CSSProperties;
-  return <div className="min-h-screen bg-[#faf9f6] text-neutral-900" style={theme}>
+  return <div className={"min-h-screen bg-[#faf9f6] text-neutral-900 ec-page-" + project.id} style={theme}>
     <nav className="fixed top-0 w-full z-50 bg-gradient-to-b from-[#faf9f6] via-[#faf9f6]/90 to-[#faf9f6]/0 md:bg-none md:bg-[#faf9f6]/85 md:backdrop-blur-xl md:border-b md:border-neutral-900/5">
       <div className="max-w-7xl mx-auto px-6 h-16 md:h-20 flex items-center">
         <Link to="/#projects" className="group inline-flex items-center gap-3 rounded-full border border-neutral-900/10 bg-white/90 md:bg-white/70 px-4 py-2.5 text-sm font-medium text-neutral-800 transition-colors hover:border-rose-400 hover:text-rose-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-rose-400"><ArrowLeft size={18} className="transition-transform group-hover:-translate-x-1"/>Volver a proyectos</Link>
