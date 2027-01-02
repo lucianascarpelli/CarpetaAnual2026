@@ -189,17 +189,17 @@ export const projects: Project[] = [
     ],
 
     process:
-      "Como diseñadora multimedia en Publicis, participé en la producción de piezas gráficas y animadas para Tigo Uruguay. Trabajé en la adaptación de conceptos de campaña a formatos digitales y de vía pública, combinando composición, tipografía, edición y motion graphics dentro del sistema visual de la marca.",
+      "Experiencia como diseñadora multimedia para Tigo Uruguay en Publicis. Desarrollo de comunicación visual multicanal, con contenidos orgánicos y de pauta, banners, motion graphics, pantallas digitales, vía pública y materiales para puntos de venta.",
 
     year: "2026",
 
     client: "Tigo Uruguay · Publicis",
 
     pieces:
-      "Reels, animaciones, piezas digitales, campañas y gráfica de vía pública",
+      "Contenido orgánico y de pauta, banners, animaciones, pantallas digitales, vía pública y materiales para puntos de venta",
 
     description:
-      "Selección de trabajos profesionales realizados para Tigo Uruguay como parte del equipo de Publicis. El proyecto reúne piezas de comunicación comercial e institucional, contenidos para redes y aplicaciones gráficas de campañas, con un enfoque en la claridad del mensaje y la coherencia visual de la marca.",
+      "Experiencia profesional de diseño multimedia para Tigo Uruguay en Publicis, que incluyó el desembarco de la marca en el país y las campañas de lanzamiento durante su primer año.",
 
     gallery: [
       "/img/tigo/reels.mp4",
@@ -216,34 +216,33 @@ export const projects: Project[] = [
     title: "Decia Hnos Inmobiliaria",
 
     category:
-      "DISEÑO WEB | UI DESIGN | FRONT-END DEVELOPMENT",
+      "DESARROLLO WEB | FRONT-END DEVELOPMENT",
 
     img: "/img/decia/decia3.webp",
 
     imgcover: "/img/decia/decia1.webp",
 
     need:
-      "Diseñar y desarrollar una experiencia web clara y funcional para la visualización de propiedades inmobiliarias.",
+      "Implementar una experiencia web clara y funcional para la visualización de propiedades inmobiliarias.",
 
     tools: [
-      "Figma",
       "HTML",
       "CSS",
       "JavaScript",
     ],
 
     process:
-      "Diseñé la interfaz completa del sitio en Figma y posteriormente desarrollé el front-end utilizando HTML, CSS y JavaScript. El trabajo se enfocó en mejorar la jerarquía visual, la claridad de navegación y la organización de la información, construyendo una experiencia simple y adaptable para la búsqueda de propiedades.",
+      "Desarrollé el front-end utilizando HTML, CSS y JavaScript, implementando la interfaz y su adaptación a distintos dispositivos, los listados y las fichas de propiedades.",
 
     year: "2026",
 
     client: "Inmobiliaria Decia Hnos",
 
     pieces:
-      "UI Design, Front-end development",
+      "Desarrollo front-end, implementación responsive",
 
     description:
-      "Diseño y desarrollo del sitio web para la inmobiliaria Decia Hnos, orientado a optimizar la presentación de propiedades y mejorar la experiencia de navegación. El proyecto abordó tanto la construcción visual de la interfaz como la implementación del front-end, dejando la estructura preparada para futuras integraciones.",
+      "Desarrollo front-end del sitio web para la inmobiliaria Decia Hnos, orientado a la presentación de propiedades y la navegación responsive.",
 
     gallery: [
       "/img/decia/decia2.webp",
