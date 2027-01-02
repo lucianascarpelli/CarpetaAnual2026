@@ -86,9 +86,9 @@ export const projects: Project[] = [
 
     category: "DISEÑO UX/UI | DISEÑO GRÁFICO | RESEARCH",
 
-    img: "/img/quienpara/Quienpara5.webp",
+    img: "/img/quienpara/editorial/hero-refined.webp",
 
-    imgcover: "/img/quienpara/Quienpara3.webp",
+    imgcover: "/img/quienpara/editorial/cover-refined.webp",
 
     need:
       "Diseñar una experiencia digital orientada a conectar personas con intereses similares para asistir a eventos juntos.",

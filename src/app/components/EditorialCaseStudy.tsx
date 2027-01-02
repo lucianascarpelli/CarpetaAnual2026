@@ -8,7 +8,7 @@ import { Footer } from "./Footer";
 import "./editorial-case.css";
 
 type PaletteLabel = { hex: string; x: number; y: number; light?: boolean };
-type Media = { src: string; alt: string; caption?: string; square?: boolean; poster?: string; paletteLabels?: PaletteLabel[]; loopPreview?: boolean; interactiveArt?: boolean };
+type Media = { src: string; alt: string; caption?: string; square?: boolean; poster?: string; paletteLabels?: PaletteLabel[]; loopPreview?: boolean; interactiveArt?: boolean; warmMedia?: boolean };
 type SectionData = {
   label: string;
   title: string;
@@ -63,7 +63,7 @@ const stories: Record<string, Story> = {
         label: "Presentación del proyecto",
         title: "Una mirada integral al proyecto.",
         copy: "El video de presentación reúne el sitio web, el registro audiovisual en escuelas rurales, los recursos educativos animados y los contenidos para redes, como síntesis del trabajo presentado en Re|creación 26.",
-        media: [{ ...media(fusl+"VIDEO PRESENTACION .mp4", "Video resumen del proyecto Uruguay Sin Límites", "Video de presentación / Re|creación 26"), poster: fusl+"editorial/presentacion-poster.webp" }],
+        media: [{ ...media(fusl+"editorial/presentacion-web.mp4", "Video resumen del proyecto Uruguay Sin Límites", "Video de presentación / Re|creación 26"), poster: fusl+"editorial/presentacion-poster.webp", warmMedia: true }],
       },
       {
         label: "Diseño y desarrollo web",
@@ -78,7 +78,7 @@ const stories: Record<string, Story> = {
         label: "Animación y contenido educativo",
         title: "Una identidad que también enseña.",
         copy: "Diseñé y animé a Emma y Max, dos personajes creados a partir de las formas y colores de la identidad. En la serie Around Us acompañan a los niños con diálogos, juegos y pausas para practicar inglés en el aula.",
-        featureArt: { ...media(fusl+"editorial/emma-max-trazo.webp", "Emma y Max: animación de la construcción de sus cuerpos y rasgos"), poster: fusl+"editorial/emma-max-transparent-poster.webp", interactiveArt: true },
+        featureArt: { ...media(fusl+"editorial/emma-max-trazo-web.webp", "Emma y Max: animación de la construcción de sus cuerpos y rasgos"), poster: fusl+"editorial/emma-max-transparent-poster.webp", interactiveArt: true },
         media: [
           { ...media(fusl+"editorial/colors-loop.mp4", "Fragmento animado del video educativo Colors Around Us", "Colors Around Us"), poster: fusl+"editorial/colors-poster.webp", loopPreview: true },
           { ...media(fusl+"editorial/weather-loop.mp4", "Fragmento animado del video educativo Weather Around Us", "Weather Around Us"), poster: fusl+"editorial/weather-poster.webp", loopPreview: true },
@@ -120,7 +120,8 @@ const stories: Record<string, Story> = {
     context: "Descubrir eventos es solo una parte del problema: a veces lo difícil es encontrar a alguien con quien ir. La propuesta explora una forma de conectar personas a partir de sus intereses y del entretenimiento local.",
     approach: "Desarrollé el proceso UX/UI de punta a punta: investigué la necesidad, definí la propuesta y los recorridos, diseñé el sistema visual, construí el prototipo interactivo en Figma y lo evalué con Maze para iterar sus decisiones de diseño.",
     role: "Investigación · UX/UI · Identidad visual · Prototipado",
-    heroAlt: "Presentación visual del proyecto ¿Quién Para?",
+    hero: qp+"editorial/hero-refined.webp",
+    heroAlt: "Mockups de las pantallas refinadas de ¿Quién Para?",
     credit: "Luciana Scarpelli · Proyecto académico · 2024",
     sections: [
       {
@@ -139,16 +140,11 @@ const stories: Record<string, Story> = {
         label: "Sistema de diseño",
         title: "Un lenguaje visual para toda la app.",
         copy: "La identidad combina cinco colores base, escalas tonales y tipografía Poppins. Definí componentes reutilizables con variantes y estados para botones, inputs, tarjetas, navegación y perfiles.",
-        layout: "system-trio",
-        media: [{ ...media(qp+"Quienpara2.webp", "Paleta e iconografía de ¿Quién Para?", "Paleta base e iconografía"), paletteLabels: [
-          { hex:"#951349", x:27, y:17, light:true },
-          { hex:"#EABF7B", x:73, y:17 },
-          { hex:"#F4F0DA", x:19.5, y:40 },
-          { hex:"#DB9191", x:50.5, y:40 },
-          { hex:"#2B1C10", x:81, y:40, light:true },
-        ] },
-          media(qp+"editorial/components-controls.webp", "Botones principales y secundarios e input del sistema visual refinado", "Controles y estados"),
-          media(qp+"editorial/components-elements.webp", "Iconografía original aplicada a los estados de las categorías", "Iconografía y categorías"),
+        layout: "pair",
+        swatches: ["#951349", "#EABF7B", "#F4F0DA", "#2B1C10", "#DB9191"],
+        media: [
+          media(qp+"editorial/components-controls.webp", "Botones, campos, categorías y navegación del sistema visual refinado"),
+          media(qp+"editorial/components-patterns.webp", "Tarjeta de evento, preferencias, perfil de acompañante y mensajes"),
         ],
       },
       {
@@ -311,34 +307,33 @@ function Heading({ number, label, title, copy }: { number: number; label: string
 function LoopVideo({ item }: { item: Media }) {
   const ref = useRef<HTMLVideoElement>(null);
   const reducedMotion = useReducedMotion();
-  const userPaused = useRef(false);
-  const automaticallyPaused = useRef(false);
   useEffect(() => {
     const video = ref.current;
     if (!video || reducedMotion || !("IntersectionObserver" in window)) return;
+    video.muted = true;
     const observer = new IntersectionObserver(([entry]) => {
       if (entry.isIntersecting) {
-        if (!userPaused.current) video.play().catch(() => {});
+        video.play().catch(() => {});
       } else if (!video.paused) {
-        automaticallyPaused.current = true;
         video.pause();
       }
-    }, {threshold: 0.45});
+    }, { threshold: 0.35 });
     observer.observe(video);
-    return () => observer.disconnect();
+    return () => { observer.disconnect(); video.pause(); };
   }, [reducedMotion]);
-  return <video ref={ref} src={item.src} controls playsInline muted loop preload="none" poster={item.poster} aria-label={item.alt}
-    onPause={() => { if (automaticallyPaused.current) automaticallyPaused.current = false; else userPaused.current = true; }}
-    onPlay={() => { userPaused.current = false; }} />;
+  return <video ref={ref} src={item.src} playsInline muted loop preload="metadata" poster={item.poster}
+    disablePictureInPicture disableRemotePlayback aria-label={item.alt} className="ec-loop-preview" />;
 }
 
 function InteractiveArt({ item }: { item: Media }) {
-  const [src, setSrc] = useState(item.poster ?? item.src);
+  const poster = item.poster ?? item.src;
+  const [src, setSrc] = useState(poster);
   const reduced = useReducedMotion();
   const blobPromise = useRef<Promise<Blob> | null>(null);
   const objectUrl = useRef<string | null>(null);
   const request = useRef(0);
   const hovering = useRef(false);
+  const resetTimer = useRef<number | undefined>(undefined);
   const artRef = useRef<HTMLDivElement>(null);
   const fetchArt = () => {
     if (!blobPromise.current) {
@@ -349,8 +344,16 @@ function InteractiveArt({ item }: { item: Media }) {
     }
     return blobPromise.current;
   };
-  const replay = async () => {
+  const reset = () => {
+    request.current += 1;
+    window.clearTimeout(resetTimer.current);
+    setSrc(poster);
+    if (objectUrl.current) { URL.revokeObjectURL(objectUrl.current); objectUrl.current = null; }
+  };
+  const replay = async (once = false) => {
+    if (reduced) return;
     const id = ++request.current;
+    window.clearTimeout(resetTimer.current);
     try {
       const blob = await fetchArt();
       if (id !== request.current) return;
@@ -358,8 +361,12 @@ function InteractiveArt({ item }: { item: Media }) {
       if (objectUrl.current) URL.revokeObjectURL(objectUrl.current);
       objectUrl.current = url;
       setSrc(url);
+      if (once) resetTimer.current = window.setTimeout(reset, 3600);
     } catch {
-      if (id === request.current) setSrc(item.src + "?replay=" + id);
+      if (id === request.current) {
+        setSrc(item.src + "?replay=" + id);
+        if (once) resetTimer.current = window.setTimeout(reset, 3600);
+      }
     }
   };
   useEffect(() => {
@@ -367,20 +374,21 @@ function InteractiveArt({ item }: { item: Media }) {
     if (!target || reduced || !("IntersectionObserver" in window)) return;
     const observer = new IntersectionObserver(([entry]) => {
       if (entry.isIntersecting) { void fetchArt().catch(() => {}); observer.disconnect(); }
-    }, { rootMargin: "250px" });
+    }, { rootMargin: "450px" });
     observer.observe(target);
     return () => observer.disconnect();
   }, [item.src, reduced]);
   useEffect(() => () => {
     request.current += 1;
+    window.clearTimeout(resetTimer.current);
     if (objectUrl.current) URL.revokeObjectURL(objectUrl.current);
   }, []);
   return <div ref={artRef} className="ec-interactive-art">
     <button type="button" className="ec-art-trigger" aria-label="Ver cómo se construyen Emma y Max"
       onPointerEnter={event => { if (event.pointerType === "mouse" && !reduced && !hovering.current) { hovering.current = true; void replay(); } }}
-      onPointerLeave={() => { hovering.current = false; }}
+      onPointerLeave={event => { if (event.pointerType === "mouse") { hovering.current = false; reset(); } }}
       onFocus={() => { void fetchArt().catch(() => {}); }}
-      onClick={() => { void replay(); }}>
+      onClick={() => { if (!hovering.current) void replay(true); }}>
       <img src={src} alt={item.alt} width={1440} height={735} decoding="async" loading="lazy"/>
     </button>
     <p className="ec-art-hint"><span className="ec-art-hover">Pasá el cursor para ver cómo cobran vida</span><span className="ec-art-touch">Tocá los personajes para ver cómo cobran vida</span></p>
@@ -390,7 +398,7 @@ function InteractiveArt({ item }: { item: Media }) {
 function MediaFigure({ item }: { item: Media }) {
   const video = /\.(mp4|mov|webm)$/i.test(item.src);
   return <figure className={"ec-media" + (item.square ? " ec-square" : "")}>
-    {item.interactiveArt ? <InteractiveArt item={item}/> : video ? (item.loopPreview ? <LoopVideo item={item}/> : <video src={item.src + (item.poster ? "" : "#t=0.001")} controls playsInline preload={item.poster ? "none" : "metadata"} poster={item.poster} aria-label={item.alt} />) :
+    {item.interactiveArt ? <InteractiveArt item={item}/> : video ? (item.loopPreview ? <LoopVideo item={item}/> : <video src={item.src + (item.poster ? "" : "#t=0.001")} controls playsInline preload={item.warmMedia || !item.poster ? "metadata" : "none"} poster={item.poster} aria-label={item.alt} />) :
       item.paletteLabels ? <div className="ec-palette-art">
         <img src={item.src} alt={item.alt} loading="lazy" decoding="async" />
         {item.paletteLabels.map(label=><span key={label.hex} className={"ec-palette-label"+(label.light?" ec-palette-light":"")} style={{left:label.x+"%",top:label.y+"%"}}>{label.hex}</span>)}
