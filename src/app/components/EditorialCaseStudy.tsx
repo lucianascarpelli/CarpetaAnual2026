@@ -1,12 +1,14 @@
 import { Link } from "react-router-dom";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
 import type { CSSProperties, ReactNode } from "react";
 import type { Project } from "../data/projects";
 import { Footer } from "./Footer";
 import "./editorial-case.css";
 
-type Media = { src: string; alt: string; caption?: string; square?: boolean; poster?: string };
+type PaletteLabel = { hex: string; x: number; y: number; light?: boolean };
+type Media = { src: string; alt: string; caption?: string; square?: boolean; poster?: string; paletteLabels?: PaletteLabel[]; loopPreview?: boolean; interactiveArt?: boolean };
 type SectionData = {
   label: string;
   title: string;
@@ -15,7 +17,7 @@ type SectionData = {
   steps?: string[];
   phases?: {title:string; copy:string}[];
   swatches?: string[];
-  layout?: "pair" | "feature" | "stack" | "split" | "portrait" | "campaign";
+  layout?: "pair" | "feature" | "stack" | "split" | "portrait" | "campaign" | "web-showcase" | "social-trio" | "compact-duo" | "compact-side" | "character-feature";
   tone?: "pale" | "dark";
   link?: { href: string; text: string };
 };
@@ -57,10 +59,10 @@ const stories: Record<string, Story> = {
     credit: "Luciana Scarpelli (Diseño Multimedia) · Natalia Méndez (Diseño Gráfico) · ORT Uruguay",
     sections: [
       {
-        label: "Comunicación institucional",
-        title: "Una historia que cruza fronteras.",
-        copy: "El video institucional presenta el trabajo de la fundación a través de testimonios y escenas registradas en dos escuelas rurales. La edición y los motion graphics conectan el alcance del programa con las personas que participan en él.",
-        media: [media(fusl+"VIDEO PRESENTACION .mp4", "Video institucional de la fundación", "Video institucional / edición y motion graphics")],
+        label: "Presentación del proyecto",
+        title: "Una mirada integral al proyecto.",
+        copy: "El video de presentación reúne el sitio web, el registro audiovisual en escuelas rurales, los recursos educativos animados y los contenidos para redes, como síntesis del trabajo presentado en Re|creación 26.",
+        media: [{ ...media(fusl+"VIDEO PRESENTACION .mp4", "Video resumen del proyecto Uruguay Sin Límites", "Video de presentación / Re|creación 26"), poster: fusl+"editorial/presentacion-poster.webp" }],
       },
       {
         label: "Diseño y desarrollo web",
@@ -68,30 +70,38 @@ const stories: Record<string, Story> = {
         copy: "Diseñé y desarrollé el sitio en WordPress, con recursos interactivos como una línea de tiempo, un mapa de voluntarios y elementos animados. La navegación organiza la misión, los programas y las maneras de involucrarse, con contenidos en español e inglés.",
         tone: "pale",
         media: [media(fusl+"sitio web fusl.mp4", "Recorrido por el sitio web de la fundación", "Recorrido de la interfaz / diseño y desarrollo"), media(fusl+"IMAGEN_1.jpg", "Mockups móviles del sitio: inicio, testimonios y opciones para colaborar", "Diseño responsive / inicio, testimonios y colaboración")],
-        layout: "stack",
+        layout: "web-showcase",
         link: { href: "https://uruguaysinlimites.org/", text: "Visitar el sitio publicado" },
+      },
+      {
+        label: "Diseño de personajes",
+        title: "Emma y Max, una identidad que cobra vida.",
+        copy: "Diseñé dos personajes a partir de formas trazadas con los colores de la identidad: Emma y Max. Sus expresiones, gestos y movimientos los convierten en guías cercanos para los niños durante las actividades de inglés.",
+        layout: "character-feature",
+        media: [{ ...media(fusl+"editorial/emma-max-trazo.webp", "Emma y Max: animación de la construcción de sus cuerpos y rasgos"), poster: fusl+"editorial/emma-max-transparent-poster.webp", interactiveArt: true }],
       },
       {
         label: "Contenido educativo",
         title: "Una identidad que también enseña.",
-        copy: "La serie Around Us utiliza personajes, diálogos y juegos para acercar contenidos de inglés a los niños. Emma y Max guían las actividades, con pausas pensadas para escuchar, repetir y practicar dentro del aula.",
-        media: [media(fusl+"editorial/colors.webp", "Título del video educativo Colors Around Us", "Colors Around Us"), media(fusl+"editorial/weather.webp", "Título del video educativo Weather Around Us", "Weather Around Us")],
+        copy: "La serie Around Us combina personajes, diálogos, motion graphics y juegos para acercar contenidos de inglés a los niños. Emma y Max guían actividades con pausas pensadas para escuchar, repetir y practicar dentro del aula.",
+        media: [
+          { ...media(fusl+"editorial/colors-loop.mp4", "Fragmento animado del video educativo Colors Around Us", "Colors Around Us"), poster: fusl+"editorial/colors-poster.webp", loopPreview: true },
+          { ...media(fusl+"editorial/weather-loop.mp4", "Fragmento animado del video educativo Weather Around Us", "Weather Around Us"), poster: fusl+"editorial/weather-poster.webp", loopPreview: true },
+        ],
         layout: "pair",
       },
       {
-        label: "Sistema de comunicación",
+        label: "Contenido para redes sociales",
         title: "Distintos formatos, una misma voz.",
-        copy: "A partir del sol como símbolo de Uruguay y del encuentro entre culturas, llevamos el lenguaje visual a publicaciones, historias y recursos institucionales, con plantillas reutilizables para sostener la comunicación.",
-        swatches: ["#041B54", "#85BCF9", "#FF6647", "#F9C006", "#FFF6F3", "#191919"],
-        media: [media(fusl+"IMAGEN_3.jpg", "Mockup de plantillas de Instagram de Uruguay Sin Límites", "Plantillas reutilizables para redes")],
-      },
-      {
-        label: "Reels y redes sociales",
-        title: "Historias que salen del aula.",
-        copy: "Piezas que combinan registro real, animación y datos culturales: desde la adaptación del video institucional hasta las apariciones de Emma y Max y los Fun Facts. Estos fotogramas pertenecen a la carpeta original del proyecto.",
+        copy: "A partir del sol como símbolo de Uruguay y del encuentro entre culturas, llevamos el lenguaje visual a contenidos para redes: publicaciones y plantillas reutilizables, historias y reels que combinan registro real, animación y datos culturales.",
         tone: "pale",
-        layout: "portrait",
-        media: [media(fusl+"editorial/emma-reel.webp", "Fotograma de un reel con personajes animados", "Personajes en situaciones reales"), media(fusl+"editorial/fun-facts.webp", "Fotograma del reel Fun Facts Around the World", "Fun Facts Around the World")],
+        layout: "social-trio",
+        swatches: ["#041B54", "#85BCF9", "#FF6647", "#F9C006", "#FFF6F3", "#191919"],
+        media: [
+          { ...media(fusl+"editorial/emma-reel-video.mp4", "Reel con Emma animada sobre registro real en una escuela", "Personajes en situaciones reales"), poster: fusl+"editorial/emma-reel-video.webp" },
+          { ...media(fusl+"editorial/fun-facts-video.mp4", "Reel Fun Facts Around the World sobre Canadá", "Fun Facts Around the World"), poster: fusl+"editorial/fun-facts-video.webp" },
+          media(fusl+"IMAGEN_3.jpg", "Mockup de plantillas de Instagram de Uruguay Sin Límites", "Plantillas reutilizables para redes"),
+        ],
         link: { href: "https://www.instagram.com/uruguaysinlimitesuy/", text: "Ver perfil oficial de la fundación" },
       },
       {
@@ -110,7 +120,7 @@ const stories: Record<string, Story> = {
   "quien-para": {
     theme: { accent: "#9a3e66", dark: "#59273f", pale: "#f8e8ef" },
     discipline: "UX/UI · Research · Sistema visual",
-    title: ["¿Quién para?", "Encontrar con quién compartir un plan."],
+    title: ["¿Quién para?", "De la investigación al prototipo."],
     contextTitle: "Encontrar compañía también es parte del plan.",
     context: "Descubrir eventos es solo una parte del problema: a veces lo difícil es encontrar a alguien con quien ir. La propuesta explora una forma de conectar personas a partir de sus intereses y del entretenimiento local.",
     approach: "Desarrollé el proceso UX/UI de punta a punta: investigué la necesidad, definí la propuesta y los recorridos, diseñé el sistema visual, construí el prototipo interactivo en Figma y lo evalué con Maze para iterar sus decisiones de diseño.",
@@ -134,7 +144,14 @@ const stories: Record<string, Story> = {
         label: "Concepto y lenguaje visual",
         title: "Que el primer paso sea más fácil.",
         copy: "La identidad propone una experiencia cercana y dinámica. El lenguaje visual busca acompañar la intención del producto: pasar del interés por un evento al encuentro con otras personas.",
-        media: [media(qp+"Quienpara2.webp", "Paleta e iconografía de ¿Quién Para?", "Sistema visual / paleta e iconografía")],
+        layout: "compact-side",
+        media: [{ ...media(qp+"Quienpara2.webp", "Paleta e iconografía de ¿Quién Para?", "Sistema visual / paleta e iconografía"), paletteLabels: [
+          { hex:"#961348", x:27, y:17, light:true },
+          { hex:"#EBBF7C", x:73, y:17 },
+          { hex:"#F1EFDB", x:19.5, y:40 },
+          { hex:"#DB9291", x:50.5, y:40 },
+          { hex:"#2B1C11", x:81, y:40, light:true },
+        ] }],
       },
       {
         label: "Experiencia digital",
@@ -142,13 +159,14 @@ const stories: Record<string, Story> = {
         copy: "La propuesta permite explorar eventos por interés, indicar si se busca pareja, amistades o ambos, y conectar con perfiles a partir de los planes. La identidad acompaña la experiencia desde el ingreso hasta el detalle de cada evento.",
         steps:["Elegir qué buscar", "Descubrir eventos", "Consultar el detalle", "Conectar con personas"],
         tone: "pale",
-        media: [media(qp+"Quienpara4.webp", "Ingreso, selección de preferencias y listado de eventos", "Ingreso y exploración"), media(qp+"Quienpara1.webp", "Detalle de evento, agenda y perfil de contacto", "Evento, agenda y conexión")],
-        layout: "stack",
+        media: [media(qp+"editorial/Quienpara4.webp", "Ingreso, selección de preferencias y listado de eventos", "Ingreso y exploración"), media(qp+"editorial/Quienpara1.webp", "Detalle de evento, agenda y perfil de contacto", "Evento, agenda y conexión")],
+        layout: "compact-duo",
       },
       {
         label: "Prototipado, testing e iteración",
         title: "Probar el recorrido, no solo las pantallas.",
         copy: "Con el prototipo navegable de alta fidelidad en Figma pude evaluar la experiencia en Maze, revisar cómo se entendían las acciones y volver sobre las decisiones de interfaz. El proceso de prueba e iteración fue tan importante como el resultado visual del proyecto.",
+        layout: "compact-side",
         media: [media(qp+"Quienpara3.webp", "Mockup de la lista de descubrimiento de eventos", "Pantalla de descubrimiento")],
       },
     ],
@@ -292,11 +310,83 @@ function Heading({ number, label, title, copy }: { number: number; label: string
   </div>;
 }
 
+function LoopVideo({ item }: { item: Media }) {
+  const ref = useRef<HTMLVideoElement>(null);
+  const reducedMotion = useReducedMotion();
+  const userPaused = useRef(false);
+  const automaticallyPaused = useRef(false);
+  useEffect(() => {
+    const video = ref.current;
+    if (!video || reducedMotion || !("IntersectionObserver" in window)) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        if (!userPaused.current) video.play().catch(() => {});
+      } else if (!video.paused) {
+        automaticallyPaused.current = true;
+        video.pause();
+      }
+    }, {threshold: 0.45});
+    observer.observe(video);
+    return () => observer.disconnect();
+  }, [reducedMotion]);
+  return <video ref={ref} src={item.src} controls playsInline muted loop preload="none" poster={item.poster} aria-label={item.alt}
+    onPause={() => { if (automaticallyPaused.current) automaticallyPaused.current = false; else userPaused.current = true; }}
+    onPlay={() => { userPaused.current = false; }} />;
+}
+
+function InteractiveArt({ item }: { item: Media }) {
+  const [src, setSrc] = useState(item.poster ?? item.src);
+  const reduced = useReducedMotion();
+  const blobPromise = useRef<Promise<Blob> | null>(null);
+  const objectUrl = useRef<string | null>(null);
+  const request = useRef(0);
+  const hovering = useRef(false);
+  const fetchArt = () => {
+    if (!blobPromise.current) {
+      blobPromise.current = fetch(item.src).then(response => {
+        if (!response.ok) throw new Error("No se pudo cargar la animación");
+        return response.blob();
+      }).catch(error => { blobPromise.current = null; throw error; });
+    }
+    return blobPromise.current;
+  };
+  const replay = async () => {
+    const id = ++request.current;
+    try {
+      const blob = await fetchArt();
+      if (id !== request.current) return;
+      const url = URL.createObjectURL(blob);
+      if (objectUrl.current) URL.revokeObjectURL(objectUrl.current);
+      objectUrl.current = url;
+      setSrc(url);
+    } catch {
+      if (id === request.current) setSrc(item.src + "?replay=" + id);
+    }
+  };
+  useEffect(() => () => {
+    request.current += 1;
+    if (objectUrl.current) URL.revokeObjectURL(objectUrl.current);
+  }, []);
+  return <div className="ec-interactive-art">
+    <button type="button" className="ec-art-trigger" aria-label="Ver cómo se construyen Emma y Max"
+      onPointerEnter={event => { if (event.pointerType === "mouse" && !reduced && !hovering.current) { hovering.current = true; void replay(); } }}
+      onPointerLeave={() => { hovering.current = false; }}
+      onFocus={() => { void fetchArt().catch(() => {}); }}
+      onClick={() => { void replay(); }}>
+      <img src={src} alt={item.alt} width={960} height={490} decoding="async" loading="lazy"/>
+    </button>
+    <p className="ec-art-hint"><span className="ec-art-hover">Pasá el cursor para ver cómo cobran vida</span><span className="ec-art-touch">Tocá los personajes para ver cómo cobran vida</span></p>
+  </div>;
+}
+
 function MediaFigure({ item }: { item: Media }) {
   const video = /\.(mp4|mov|webm)$/i.test(item.src);
   return <figure className={"ec-media" + (item.square ? " ec-square" : "")}>
-    {video ? <video src={item.src + "#t=0.001"} controls playsInline preload="metadata" poster={item.poster} aria-label={item.alt} /> :
-      <img src={item.src} alt={item.alt} loading="lazy" decoding="async" />}
+    {item.interactiveArt ? <InteractiveArt item={item}/> : video ? (item.loopPreview ? <LoopVideo item={item}/> : <video src={item.src + (item.poster ? "" : "#t=0.001")} controls playsInline preload={item.poster ? "none" : "metadata"} poster={item.poster} aria-label={item.alt} />) :
+      item.paletteLabels ? <div className="ec-palette-art">
+        <img src={item.src} alt={item.alt} loading="lazy" decoding="async" />
+        {item.paletteLabels.map(label=><span key={label.hex} className={"ec-palette-label"+(label.light?" ec-palette-light":"")} style={{left:label.x+"%",top:label.y+"%"}}>{label.hex}</span>)}
+      </div> : <img src={item.src} alt={item.alt} loading="lazy" decoding="async" />}
     {item.caption && <figcaption>{item.caption}</figcaption>}
   </figure>;
 }
@@ -329,7 +419,7 @@ export function EditorialCaseStudy({ project }: { project: Project }) {
           </dl>
         </Reveal>
         {story.sections.map((section,index)=><Reveal key={section.label} id={"seccion-"+(index+2)}
-          className={(section.tone ? "ec-panel ec-" + section.tone : "") + (section.layout==="campaign" ? " ec-campaign-panel" : "")}>
+          className={(section.tone ? "ec-panel ec-" + section.tone : "") + (section.layout==="campaign" ? " ec-campaign-panel" : section.layout==="compact-side" ? " ec-compact-side-panel" : section.layout==="character-feature" ? " ec-character-feature-panel" : "")}>
           <Heading number={index+2} label={section.label} title={section.title} copy={section.copy}/>
           {section.phases && <ol className="ec-phases">{section.phases.map((phase,i)=><li key={phase.title}><span>{String(i+1).padStart(2,"0")}</span><h3>{phase.title}</h3><p>{phase.copy}</p></li>)}</ol>}
           {section.steps && <ol className="ec-steps">{section.steps.map((step,i)=><li key={step}><span>{String(i+1).padStart(2,"0")}</span><p>{step}</p></li>)}</ol>}
