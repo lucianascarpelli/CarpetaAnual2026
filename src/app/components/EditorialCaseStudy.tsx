@@ -14,10 +14,11 @@ type SectionData = {
   title: string;
   copy: string;
   media?: Media[];
+  featureArt?: Media;
   steps?: string[];
   phases?: {title:string; copy:string}[];
   swatches?: string[];
-  layout?: "pair" | "feature" | "stack" | "split" | "portrait" | "campaign" | "web-showcase" | "social-trio" | "compact-duo" | "compact-side" | "character-feature";
+  layout?: "pair" | "feature" | "stack" | "split" | "portrait" | "campaign" | "web-showcase" | "social-trio" | "compact-duo" | "compact-side";
   tone?: "pale" | "dark";
   link?: { href: string; text: string };
 };
@@ -74,16 +75,10 @@ const stories: Record<string, Story> = {
         link: { href: "https://uruguaysinlimites.org/", text: "Visitar el sitio publicado" },
       },
       {
-        label: "Diseño de personajes",
-        title: "Emma y Max, una identidad que cobra vida.",
-        copy: "Diseñé dos personajes a partir de formas trazadas con los colores de la identidad: Emma y Max. Sus expresiones, gestos y movimientos los convierten en guías cercanos para los niños durante las actividades de inglés.",
-        layout: "character-feature",
-        media: [{ ...media(fusl+"editorial/emma-max-trazo.webp", "Emma y Max: animación de la construcción de sus cuerpos y rasgos"), poster: fusl+"editorial/emma-max-transparent-poster.webp", interactiveArt: true }],
-      },
-      {
-        label: "Contenido educativo",
+        label: "Animación y contenido educativo",
         title: "Una identidad que también enseña.",
-        copy: "La serie Around Us combina personajes, diálogos, motion graphics y juegos para acercar contenidos de inglés a los niños. Emma y Max guían actividades con pausas pensadas para escuchar, repetir y practicar dentro del aula.",
+        copy: "Diseñé y animé a Emma y Max, dos personajes creados a partir de las formas y colores de la identidad. En la serie Around Us acompañan a los niños con diálogos, juegos y pausas para practicar inglés en el aula.",
+        featureArt: { ...media(fusl+"editorial/emma-max-trazo.webp", "Emma y Max: animación de la construcción de sus cuerpos y rasgos"), poster: fusl+"editorial/emma-max-transparent-poster.webp", interactiveArt: true },
         media: [
           { ...media(fusl+"editorial/colors-loop.mp4", "Fragmento animado del video educativo Colors Around Us", "Colors Around Us"), poster: fusl+"editorial/colors-poster.webp", loopPreview: true },
           { ...media(fusl+"editorial/weather-loop.mp4", "Fragmento animado del video educativo Weather Around Us", "Weather Around Us"), poster: fusl+"editorial/weather-poster.webp", loopPreview: true },
@@ -341,6 +336,7 @@ function InteractiveArt({ item }: { item: Media }) {
   const objectUrl = useRef<string | null>(null);
   const request = useRef(0);
   const hovering = useRef(false);
+  const artRef = useRef<HTMLDivElement>(null);
   const fetchArt = () => {
     if (!blobPromise.current) {
       blobPromise.current = fetch(item.src).then(response => {
@@ -363,17 +359,26 @@ function InteractiveArt({ item }: { item: Media }) {
       if (id === request.current) setSrc(item.src + "?replay=" + id);
     }
   };
+  useEffect(() => {
+    const target = artRef.current;
+    if (!target || reduced || !("IntersectionObserver" in window)) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) { void fetchArt().catch(() => {}); observer.disconnect(); }
+    }, { rootMargin: "250px" });
+    observer.observe(target);
+    return () => observer.disconnect();
+  }, [item.src, reduced]);
   useEffect(() => () => {
     request.current += 1;
     if (objectUrl.current) URL.revokeObjectURL(objectUrl.current);
   }, []);
-  return <div className="ec-interactive-art">
+  return <div ref={artRef} className="ec-interactive-art">
     <button type="button" className="ec-art-trigger" aria-label="Ver cómo se construyen Emma y Max"
       onPointerEnter={event => { if (event.pointerType === "mouse" && !reduced && !hovering.current) { hovering.current = true; void replay(); } }}
       onPointerLeave={() => { hovering.current = false; }}
       onFocus={() => { void fetchArt().catch(() => {}); }}
       onClick={() => { void replay(); }}>
-      <img src={src} alt={item.alt} width={960} height={490} decoding="async" loading="lazy"/>
+      <img src={src} alt={item.alt} width={1440} height={735} decoding="async" loading="lazy"/>
     </button>
     <p className="ec-art-hint"><span className="ec-art-hover">Pasá el cursor para ver cómo cobran vida</span><span className="ec-art-touch">Tocá los personajes para ver cómo cobran vida</span></p>
   </div>;
@@ -419,8 +424,11 @@ export function EditorialCaseStudy({ project }: { project: Project }) {
           </dl>
         </Reveal>
         {story.sections.map((section,index)=><Reveal key={section.label} id={"seccion-"+(index+2)}
-          className={(section.tone ? "ec-panel ec-" + section.tone : "") + (section.layout==="campaign" ? " ec-campaign-panel" : section.layout==="compact-side" ? " ec-compact-side-panel" : section.layout==="character-feature" ? " ec-character-feature-panel" : "")}>
-          <Heading number={index+2} label={section.label} title={section.title} copy={section.copy}/>
+          className={(section.tone ? "ec-panel ec-" + section.tone : "") + (section.layout==="campaign" ? " ec-campaign-panel" : section.layout==="compact-side" ? " ec-compact-side-panel" : "")}>
+          {section.featureArt ? <div className="ec-education-intro">
+            <Heading number={index+2} label={section.label} title={section.title} copy={section.copy}/>
+            <MediaFigure item={section.featureArt}/>
+          </div> : <Heading number={index+2} label={section.label} title={section.title} copy={section.copy}/>}
           {section.phases && <ol className="ec-phases">{section.phases.map((phase,i)=><li key={phase.title}><span>{String(i+1).padStart(2,"0")}</span><h3>{phase.title}</h3><p>{phase.copy}</p></li>)}</ol>}
           {section.steps && <ol className="ec-steps">{section.steps.map((step,i)=><li key={step}><span>{String(i+1).padStart(2,"0")}</span><p>{step}</p></li>)}</ol>}
           {section.swatches && <div className="ec-swatches" aria-label="Paleta cromática del proyecto">{section.swatches.map(color=><div key={color}><span style={{backgroundColor:color}}/><small>{color}</small></div>)}</div>}

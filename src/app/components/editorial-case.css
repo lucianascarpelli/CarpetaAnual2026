@@ -107,10 +107,10 @@
 .ec-palette-label { position:absolute; transform:translate(-50%,-50%); white-space:nowrap; color:#211b15; font-size:clamp(9px,1.1vw,13px); font-weight:700; letter-spacing:.035em; font-variant-numeric:tabular-nums; }
 .ec-palette-light { color:#fff8eb; }
 /* A transparent illustration, not a video player. Hover/tap draws it once. */
-.ec-character-feature-panel { display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.25fr); align-items:center; gap:clamp(18px,4vw,52px); }
-.ec-character-feature-panel .ec-heading { display:block; margin-bottom:0; }
-.ec-character-feature-panel .ec-heading-copy { margin-top:16px; }
-.ec-character-feature { width:100%; max-width:620px; justify-self:center; }
+.ec-education-intro { display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.25fr); align-items:center; gap:clamp(18px,4vw,52px); margin-bottom:clamp(20px,3vw,36px); }
+.ec-education-intro .ec-heading { display:block; margin-bottom:0; }
+.ec-education-intro .ec-heading-copy { margin-top:16px; }
+.ec-education-intro > .ec-media { width:100%; max-width:590px; justify-self:center; }
 .ec-art-trigger { display:block; width:100%; padding:0; border:0; background:transparent; cursor:pointer; }
 .ec-art-trigger img { width:100%; height:auto; border-radius:0; aspect-ratio:960/490; object-fit:contain; background:transparent; }
 .ec-art-hint { text-align:center; color:#515652; font-size:12px; margin-top:4px!important; }
@@ -118,7 +118,7 @@
 @media(hover:none),(pointer:coarse) { .ec-art-hover { display:none; } .ec-art-touch { display:inline; } }
 @media(min-width:768px) {
   .ec-heading-split > .ec-heading-copy { padding-top:29px; }
-  .ec-campaign-panel .ec-heading-split > .ec-heading-copy,.ec-compact-side-panel .ec-heading-split > .ec-heading-copy,.ec-character-feature-panel .ec-heading-split > .ec-heading-copy { padding-top:0; }
+  .ec-campaign-panel .ec-heading-split > .ec-heading-copy,.ec-compact-side-panel .ec-heading-split > .ec-heading-copy,.ec-education-intro .ec-heading-split > .ec-heading-copy { padding-top:0; }
 }
 @media(max-width:767px) {
   .ec-web-showcase { grid-template-columns:1fr; gap:18px; }
@@ -129,6 +129,6 @@
   .ec-compact-side-panel { grid-template-columns:1fr; gap:18px; }
   .ec-compact-side-panel .ec-gallery { max-width:285px; justify-self:center; }
   .ec-palette-label { font-size:10px; }
-  .ec-character-feature-panel { grid-template-columns:1fr; gap:10px; }
-  .ec-character-feature { max-width:480px; }
+  .ec-education-intro { grid-template-columns:1fr; gap:10px; margin-bottom:20px; }
+  .ec-education-intro > .ec-media { max-width:450px; }
 }
